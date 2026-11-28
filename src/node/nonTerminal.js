@@ -192,6 +192,18 @@ export default class NonTerminalNode {
     return singular;
   }
 
+  isNonSingle() {
+    let nonSingle = false;
+
+    if (this.parentNode !== null) {
+      const singleChildNode = this.parentNode.getSingleChildNode();
+
+      nonSingle = (singleChildNode === null);
+    }
+
+    return nonSingle;
+  }
+
   isNonSingular() {
     const childNodesLength = this.childNodes.length,
           nonSingular = (childNodesLength > 1);
@@ -221,27 +233,6 @@ export default class NonTerminalNode {
     }
 
     return rewritable;
-  }
-
-  isRelevant() {
-    const irrelevant = this.isIrrelevant(),
-          relevant = !irrelevant;
-
-    return relevant;
-  }
-
-  isIrrelevant() {
-    let irrelevant = false;
-
-    const single = this.isSingle(),
-          singular = this.isSingular(),
-          intervening = this.isIntervening();
-
-    if (single && singular && intervening) {
-      irrelevant = true;
-    }
-
-    return irrelevant;
   }
 
   isUnprecedented() {

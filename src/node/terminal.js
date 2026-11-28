@@ -62,7 +62,7 @@ export default class TerminalNode {
   }
 
   isSingle() {
-    let single = true;
+    let single = false;
 
     if (this.parentNode !== null) {
       const singleChildNode = this.parentNode.getSingleChildNode();
@@ -77,6 +77,18 @@ export default class TerminalNode {
     const singular = false;
 
     return singular;
+  }
+
+  isNonSingle() {
+    let nonSingle = false;
+
+    if (this.parentNode !== null) {
+      const singleChildNode = this.parentNode.getSingleChildNode();
+
+      nonSingle = (singleChildNode === null);
+    }
+
+    return nonSingle;
   }
 
   isNonSingular() {
@@ -95,19 +107,6 @@ export default class TerminalNode {
     const rewritable = false;
 
     return rewritable;
-  }
-
-  isRelevant() {
-    const irrelevant = this.isIrrelevant(),
-          relevant = !irrelevant;
-
-    return relevant;
-  }
-
-  isIrrelevant() {
-    let irrelevant = false;
-
-    return irrelevant;
   }
 
   isUnprecedented() {
