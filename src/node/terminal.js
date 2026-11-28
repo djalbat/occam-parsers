@@ -270,6 +270,14 @@ export default class TerminalNode {
     return descendantNodes;
   }
 
+  getFlattenedChildNodes(flattenedChildNodes = []) {
+    const flattedChildNode = this;
+
+    flattenedChildNodes.push(flattedChildNode);
+
+    return flattenedChildNodes;
+  }
+
   someDescendantNode(callback) {
     const result = false;
 

@@ -99,6 +99,22 @@ export default class NonTerminalNode {
     return descendantNodes;
   }
 
+  getFlattenedChildNodes(flattenedChildNodes = []) {
+    const intervening = this.isIntervening();
+
+    if (intervening) {
+      this.childNodes.forEach((childNode) => {
+        childNode.getFlattenedChildNodes(flattenedChildNodes);
+      });
+    } else {
+      const flattedChildNode = this;
+
+      flattenedChildNodes.push(flattedChildNode);
+    }
+
+    return flattenedChildNodes;
+  }
+
   getFirstSignificantTokenIndex(tokens) {
     let firstSignificantTokenIndex;
 
@@ -239,21 +255,32 @@ export default class NonTerminalNode {
     let unprecedented = false;
 
     if (this.precedence !== null) {
-      const multiplicity = this.getMultiplicity(),
-            firstIndex = 0,
-            lastIndex = (multiplicity - 1);
+      const intervening = this.precedence.isIntervening();
 
-      this.childNodes.some((childNode, index) => {
-        const last = (index === lastIndex),
-              first = (index === firstIndex),
-              childNodePrecedenceCompares = childNode.comparePrecedence(this.precedence, first, last);
+      if (!intervening) {
+        const flattenedChildNodes = [];
 
-        if (!childNodePrecedenceCompares) {
-          unprecedented = true;
+        this.childNodes.forEach((childNode) => {
+          childNode.getFlattenedChildNodes(flattenedChildNodes);
+        });
 
-          return true;
-        }
-      });
+        const childNodes = flattenedChildNodes, ///
+              length = childNodes.length,
+              lastIndex = (length -1),
+              firstIndex = 0;
+
+        childNodes.some((childNode, index) => {
+          const last = (index === lastIndex),
+                first = (index === firstIndex),
+                childNodePrecedenceCompares = childNode.comparePrecedence(this.precedence, first, last);
+
+          if (!childNodePrecedenceCompares) {
+            unprecedented = true;
+
+            return true;
+          }
+        });
+      }
     }
 
     return unprecedented;
