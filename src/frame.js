@@ -28,13 +28,6 @@ export default class Frame {
     this.precedence = precedence;
   }
 
-  isSingular() {
-    const childNodesLength = this.childNodes.length,
-          singular = (childNodesLength === 1);
-
-    return singular;
-  }
-
   isEmpty() {
     const childNodesLength = this.childNodes.length,
           empty = (childNodesLength === 0);
@@ -42,14 +35,17 @@ export default class Frame {
     return empty;
   }
 
-  isIsolated() {
-    let isolated = false;
+  isSingular() {
+    const childNodesLength = this.childNodes.length,
+          singular = (childNodesLength === 1);
 
-    if (this.precedence !== null) {
-      isolated = this.precedence.isIsolated();
-    }
+    return singular;
+  }
 
-    return isolated;
+  isIsolating() {
+    const isolating = (this.precedence === isolatingPrecedence);
+
+    return isolating;
   }
 
   getNode() {

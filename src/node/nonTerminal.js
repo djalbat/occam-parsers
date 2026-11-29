@@ -354,6 +354,12 @@ export default class NonTerminalNode {
     return matches;
   }
 
+  isolate() {
+    if (this.precedence !== null) {
+      this.precedence = this.precedence.isolate();
+    }
+  }
+
   rewrite(state) {
     const nonTerminalNode = this;  ///
 

@@ -147,31 +147,26 @@ function createNonTerminalNode(rule, definition, savedFrame, frame, state) {
   const opacity = rule.getOpacity(),
         ruleName = rule.getName(),
         childNodes = frame.getChildNodes(),
-        precedence = precedenceFromDefinitionSavedFrameAndFrame(definition, savedFrame, frame),
+        precedence = precedenceFromDefinitionAndFrame(definition, frame),
         NonTerminalNode = rule.NonTerminalNodeFromRuleName(ruleName, state);
 
   nonTerminalNode = NonTerminalNode.fromRuleNameChildNodesPrecedenceAndOpacity(ruleName, childNodes, precedence, opacity);
+
+  const isolating = savedFrame.isIsolating();
+
+  if (isolating) {
+    nonTerminalNode.isolate();  ///
+  }
 
   nonTerminalNode = nonTerminalNode.rewrite(state); ///
 
   return nonTerminalNode;
 }
 
-function precedenceFromDefinitionSavedFrameAndFrame(definition, savedFrame, frame) {
-  let precedence;
-
-  const framePrecedence = frame.getPrecedence(),
-        definitionPrecedence = definition.getPrecedence();
-
-  precedence = framePrecedence || definitionPrecedence; ///
-
-  if (precedence !== null) {
-    const isolated = savedFrame.isIsolated();
-
-    if (isolated) {
-      precedence = precedence.isolate();  ///
-    }
-  }
+function precedenceFromDefinitionAndFrame(definition, frame) {
+  const definitionPrecedence = definition.getPrecedence(),
+        framePrecedence = frame.getPrecedence(),
+        precedence = framePrecedence || definitionPrecedence; ///
 
   return precedence;
 }
