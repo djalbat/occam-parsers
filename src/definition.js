@@ -78,8 +78,6 @@ export default class Definition {
 
         frame = Frame.fromChildNode(childNode); ///
 
-        savedFrame = savedFrame.incorporate();  ///
-
         frame = savedFrame.merge(frame); ///
       } else {
         frame = null;

@@ -22,7 +22,11 @@ export default class IsolatedPartPart extends NonTerminalPart {
   parse(frame, state, forward, back) {
     frame = frame.isolating();  ///
 
-    return this.part.parse(frame, state, forward, back);
+    return this.part.parse(frame, state, (frame, state, back) => {
+      frame = frame.incorporate();
+
+      return forward(frame, state, back);
+    }, back);
   }
 
   asString() {

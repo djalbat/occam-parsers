@@ -100,9 +100,7 @@ export default class Frame {
     const childNodes = [
             ...this.childNodes,
           ],
-          precedence = (this.precedence !== null) ?
-                          this.precedence.incorporate() :
-                            null,
+          precedence = null,
           frame = new Frame(childNodes, precedence);
 
     return frame;

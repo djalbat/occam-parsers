@@ -6,50 +6,22 @@ function rewrite(state) {
   const rewritable = this.isRewritable();
 
   if (rewritable) {
-    const extremalDescendantNode = this.retrieveExtremalDescendantNode();
+    nonTerminalNode = nonTerminalNode.clone();  ///
 
-    nonTerminalNode = this.mutate(extremalDescendantNode, (extremalDescendantNode) => {
-      extremalDescendantNode = extremalDescendantNode.balance();  ///
-
-      return extremalDescendantNode;
-    });
-  }
-
-  return nonTerminalNode;
-}
-
-function mutate(nonTerminalNode, callback) {
-  if (nonTerminalNode === this) {
-    nonTerminalNode = callback(nonTerminalNode);
-  } else {
-    const parentNode = nonTerminalNode.getParentNode(),
-          replacedChildNode = nonTerminalNode; ///
-
-    nonTerminalNode = callback(nonTerminalNode);  ///
-
-    if (nonTerminalNode !== null) {
-      const replacementChildNode = nonTerminalNode,  ///
-            replacementChildNodes = [
-              replacementChildNode
-            ];
-
-      parentNode.replaceChildNode(replacedChildNode, replacementChildNodes);
-
-      nonTerminalNode = this;
-    }
+    nonTerminalNode = nonTerminalNode.balance();  ///
   }
 
   return nonTerminalNode;
 }
 
 function balance() {
-  let nonTerminalNode = this.clone(); ///
+  let nonTerminalNode = this; ///
 
-  nonTerminalNode.tiltLeft();
+  this.tiltLeft();
 
-  nonTerminalNode.tiltRight();
+  this.tiltRight();
 
-  const whollyUnprecedented = isWhollyUnprecedented(nonTerminalNode);
+  const whollyUnprecedented = this.isWhollyUnprecedented();
 
   if (whollyUnprecedented) {
     nonTerminalNode = null;
@@ -77,8 +49,8 @@ function tiltRight() {
 function tiltLeftPass() {
   let changed = false;
 
-  this.forEachExtremalDescendantNonTerminalNode((extremalDescendantNonTerminalNode) => {
-    changed = extremalDescendantNonTerminalNode.tiltLeftPass() || changed;
+  this.forEachChildNonTerminalNode((childNonTerminalNode) => {
+    changed = childNonTerminalNode.tiltLeftPass() || changed;
   });
 
   const rightLeaning = this.isRightLeaning();
@@ -95,15 +67,14 @@ function tiltLeftPass() {
 function tiltRightPass() {
   let changed = false;
 
-  this.forEachExtremalDescendantNonTerminalNode((extremalDescendantNonTerminalNode) => {
-    changed = extremalDescendantNonTerminalNode.tiltRightPass() || changed;
+  this.forEachChildNonTerminalNode((childNonTerminalNode) => {
+    changed = childNonTerminalNode.tiltRightPass() || changed;
   });
 
-  const nonTerminalNode = this, ///
-        unprecedented = isUnprecedented(nonTerminalNode),
-        leftLeaning = this.isLeftLeaning();
+  const leftLeaning = this.isLeftLeaning(),
+        unprecedented = this.isUnprecedented();
 
-  if (unprecedented && leftLeaning) {
+  if (leftLeaning && unprecedented) {
     changed = true;
 
     this.leanRight();
@@ -112,39 +83,223 @@ function tiltRightPass() {
   return changed;
 }
 
-function leanLeft() {
-  const rightLeaningNode = this.findRightLeaningNode(),
-        rightLeftLeaningNode = rightLeaningNode.findLeftLeaningNode(),  ///
-        rightLeaningNodeExtremalAscendantNode = rightLeaningNode.retrieveExtremalAscendantNode(),
-        rightLeftLeaningNodeExtremalAscendantNode = rightLeftLeaningNode.retrieveExtremalAscendantNode(),
-        rightLeaningAscendantNode = rightLeaningNodeExtremalAscendantNode, ///
-        rightLeftLeaningAscendantNode = rightLeftLeaningNodeExtremalAscendantNode;  ///
+function isLeftLeaning() {
+  let leftLeaning = false;
 
-  this.rotateLeft(rightLeaningNode, rightLeftLeaningNode, rightLeaningAscendantNode, rightLeftLeaningAscendantNode);
+  const rewritable = this.isRewritable();
+
+  if (rewritable) {
+    const leftLeaningNode = this.retrieveLeftLeaningNode();
+
+    if (leftLeaningNode !== null) {
+      const nonTerminalNode = leftLeaningNode,  ///
+            rightLeaningNode = nonTerminalNode.retrieveRightLeaningNode();  ///
+
+      if (rightLeaningNode !== null) {
+        leftLeaning = true;
+      }
+    }
+  }
+
+  return leftLeaning;
+}
+
+function isRightLeaning() {
+  let rightLeaning = false;
+
+  const rewritable = this.isRewritable();
+
+  if (rewritable) {
+    const rightLeaningNode = this.retrieveRightLeaningNode();
+
+    if (rightLeaningNode !== null) {
+      const nonTerminalNode = rightLeaningNode, ///
+            leftLeaningNode = nonTerminalNode.retrieveLeftLeaningNode();  ///
+
+      if (leftLeaningNode !== null) {
+        rightLeaning = true;
+      }
+    }
+  }
+
+  return rightLeaning;
+}
+
+function getLeafDescendantNode() {
+  let leafDescendantNode;
+
+  const intervening = this.isIntervening();
+
+  if (intervening) {
+    const singleChildNode = this.getSingleChildNode();
+
+    leafDescendantNode = singleChildNode; ///
+  } else {
+    leafDescendantNode= this; ///
+  }
+
+  return leafDescendantNode;
+}
+
+function getBranchingDescendantNode() {
+  let branchingDescendantNode = null;
+
+  const nonSingular = this.isNonSingular();
+
+  if (nonSingular) {
+    branchingDescendantNode= this; ///
+  } else {
+    const singleChildNode = this.getSingleChildNode(),
+      singleChildNodeIntervening = singleChildNode.isIntervening();
+
+    if (singleChildNodeIntervening) {
+      branchingDescendantNode = singleChildNode; ///
+    }
+  }
+
+  return branchingDescendantNode;
+}
+
+function getEffectiveDescendantNode() {
+  let effectiveDescendantNode = this; ///
+
+  const singular = this.isSingular();
+
+  if (singular) {
+    const singleChildNode = this.getSingleChildNode(),
+          singleChildNodeNonTerminalNode = singleChildNode.isNonTerminalNode();
+
+    if (singleChildNodeNonTerminalNode) {
+      effectiveDescendantNode = singleChildNode; ///
+    }
+  }
+
+  return effectiveDescendantNode;
+}
+
+function getEffectiveAscendantNode() {
+  let effectiveAscendantNode = this;
+
+  const single = this.isSingle();
+
+  if (single) {
+    const parentNode = this.getParentNode();
+
+    effectiveAscendantNode = parentNode; ///
+  }
+
+  return effectiveAscendantNode;
+}
+
+function retrieveLeftLeaningNode() {
+  let leftLeaningNode = null;
+
+  const branchingDescendantNode = this.getBranchingDescendantNode();
+
+  if (branchingDescendantNode !== null) {
+    branchingDescendantNode.forwardsSomeChildNode((childNode) => {
+      let descendantNode = childNode, ///
+          descendantNonTerminalNode,
+          descendantNodeNonTerminalNode;
+
+      descendantNodeNonTerminalNode = descendantNode.isNonTerminalNode();
+
+      if (descendantNodeNonTerminalNode) {
+        descendantNonTerminalNode = descendantNode; ///
+
+        const leafDescendantNode = descendantNonTerminalNode.getLeafDescendantNode();
+
+        descendantNode = leafDescendantNode; ///
+      }
+
+      descendantNodeNonTerminalNode = descendantNode.isNonTerminalNode();
+
+      if (descendantNodeNonTerminalNode) {
+        descendantNonTerminalNode = descendantNode; ///
+
+        leftLeaningNode = descendantNonTerminalNode; ///
+      }
+
+      return true;
+    });
+  }
+
+  return leftLeaningNode;
+}
+
+function retrieveRightLeaningNode() {
+  let rightLeaningNode = null;
+
+  const branchingDescendantNode = this.getBranchingDescendantNode();
+
+  if (branchingDescendantNode !== null) {
+    branchingDescendantNode.backwardsSomeChildNode((childNode) => {
+      let descendantNode = childNode, ///
+          descendantNonTerminalNode,
+          descendantNodeNonTerminalNode;
+
+      descendantNodeNonTerminalNode = descendantNode.isNonTerminalNode();
+
+      if (descendantNodeNonTerminalNode) {
+        descendantNonTerminalNode = descendantNode; ///
+
+        const leafDescendantNode = descendantNonTerminalNode.getLeafDescendantNode();
+
+        if (leafDescendantNode === null) {
+          descendantNonTerminalNode.getLeafDescendantNode();
+        }
+
+        descendantNode = leafDescendantNode; ///
+      }
+
+      descendantNodeNonTerminalNode = descendantNode.isNonTerminalNode();
+
+      if (descendantNodeNonTerminalNode) {
+        descendantNonTerminalNode = descendantNode; ///
+
+        rightLeaningNode = descendantNonTerminalNode; ///
+      }
+
+      return true;
+    });
+  }
+
+  return rightLeaningNode;
+}
+
+function leanLeft() {
+  const rightLeaningNode = this.retrieveRightLeaningNode(),
+        rightLeftLeaningNode = rightLeaningNode.retrieveLeftLeaningNode(),  ///
+        branchingDescendantNode = this.getBranchingDescendantNode(),
+        rightLeaningDescendantNode = rightLeaningNode.getEffectiveDescendantNode(), ///
+        rightLeaningAscendantNode = rightLeaningDescendantNode.getEffectiveAscendantNode(), ///
+        rightLeftLeaningAscendantNode = rightLeftLeaningNode.getEffectiveAscendantNode(); ///
+
+  this.rotateLeft(branchingDescendantNode, rightLeaningNode, rightLeaningDescendantNode, rightLeaningAscendantNode, rightLeftLeaningAscendantNode);
 }
 
 function leanRight() {
-  const leftLeaningNode = this.findLeftLeaningNode(),
-        leftRightLeaningNode = leftLeaningNode.findRightLeaningNode(),  ///
-        leftLeaningNodeExtremalAscendantNode = leftLeaningNode.retrieveExtremalAscendantNode(),
-        leftRightLeaningNodeExtremalAscendantNode = leftRightLeaningNode.retrieveExtremalAscendantNode(),
-        leftLeaningAscendantNode = leftLeaningNodeExtremalAscendantNode, ///
-        leftRightLeaningAscendantNode = leftRightLeaningNodeExtremalAscendantNode; ///
+  const leftLeaningNode = this.retrieveLeftLeaningNode(),
+        leftRightLeaningNode = leftLeaningNode.retrieveRightLeaningNode(),  ///
+        branchingDescendantNode = this.getBranchingDescendantNode(),
+        leftLeaningDescendantNode = leftLeaningNode.getEffectiveDescendantNode(), ///
+        leftLeaningAscendantNode = leftLeaningDescendantNode.getEffectiveAscendantNode(), ///
+        leftRightLeaningAscendantNode = leftRightLeaningNode.getEffectiveAscendantNode(); ///
 
-  this.rotateRight(leftLeaningNode, leftRightLeaningNode, leftLeaningAscendantNode, leftRightLeaningAscendantNode);
+  this.rotateRight(branchingDescendantNode, leftLeaningNode, leftLeaningDescendantNode, leftLeaningAscendantNode, leftRightLeaningAscendantNode);
 }
 
-function rotateLeft(rightLeaningNode, rightLeftLeaningNode, rightLeaningAscendantNode, rightLeftLeaningAscendantNode) {
+function rotateLeft(branchingDescendantNode, rightLeaningNode, rightLeaningDescendantNode, rightLeaningAscendantNode, rightLeftLeaningAscendantNode) {
   let removedChildNodes,
       prependedChildNodes;
 
-  removedChildNodes = rightLeaningNode.removeAllButFirstChildNode();
+  removedChildNodes = rightLeaningDescendantNode.removeAllButFirstChildNode();
 
   const rightChildNodes = removedChildNodes;  ///
 
   rightLeftLeaningAscendantNode.remove();
 
-  removedChildNodes = this.removeAllButLastChildNode();
+  removedChildNodes = branchingDescendantNode.removeAllButLastChildNode();
 
   const leftChildNodes = removedChildNodes; ///
 
@@ -155,14 +310,14 @@ function rotateLeft(rightLeaningNode, rightLeftLeaningNode, rightLeaningAscendan
     rightLeftLeaningAscendantNode
   ];
 
-  rightLeaningNode.prependChildNodes(prependedChildNodes);
+  rightLeaningDescendantNode.prependChildNodes(prependedChildNodes);
 
   prependedChildNodes = [  ///
     rightLeaningAscendantNode,
     ...rightChildNodes
   ];
 
-  this.prependChildNodes(prependedChildNodes);
+  branchingDescendantNode.prependChildNodes(prependedChildNodes);
 
   const opacity = rightLeaningNode.getOpacity(),
         ruleName = rightLeaningNode.getRuleName(),
@@ -181,17 +336,17 @@ function rotateLeft(rightLeaningNode, rightLeftLeaningNode, rightLeaningAscendan
   this.precedence = precedence;
 }
 
-function rotateRight(leftLeaningNode, leftRightLeaningNode, leftLeaningAscendantNode, leftRightLeaningAscendantNode) {
+function rotateRight(branchingDescendantNode, leftLeaningNode, leftLeaningDescendantNode, leftLeaningAscendantNode, leftRightLeaningAscendantNode) {
   let removedChildNodes,
       prependedChildNodes;
 
-  removedChildNodes = leftLeaningNode.removeAllButLastChildNode();
+  removedChildNodes = leftLeaningDescendantNode.removeAllButLastChildNode();
 
   const leftChildNodes = removedChildNodes;  ///
 
   leftRightLeaningAscendantNode.remove();
 
-  removedChildNodes = this.removeAllButFirstChildNode();
+  removedChildNodes = branchingDescendantNode.removeAllButFirstChildNode();
 
   const rightChildNodes = removedChildNodes; ///
 
@@ -202,14 +357,14 @@ function rotateRight(leftLeaningNode, leftRightLeaningNode, leftLeaningAscendant
     ...rightChildNodes,
   ];
 
-  leftLeaningNode.prependChildNodes(prependedChildNodes);
+  leftLeaningDescendantNode.prependChildNodes(prependedChildNodes);
 
   prependedChildNodes = [  ///
     ...leftChildNodes,
     leftLeaningAscendantNode
   ];
 
-  this.prependChildNodes(prependedChildNodes);
+  branchingDescendantNode.prependChildNodes(prependedChildNodes);
 
   const opacity = leftLeaningNode.getOpacity(),
         ruleName = leftLeaningNode.getRuleName(),
@@ -228,179 +383,14 @@ function rotateRight(leftLeaningNode, leftRightLeaningNode, leftLeaningAscendant
   this.precedence = precedence;
 }
 
-function isLeftLeaning() {
-  let leftLeaning = false;
-
-  const leftLeaningNode = this.findLeftLeaningNode();
-
-  if (leftLeaningNode !== null) {
-    const nonTerminalNode = leftLeaningNode,  ///
-          rightLeaningNode = nonTerminalNode.findRightLeaningNode();  ///
-
-    if (rightLeaningNode !== null) {
-      leftLeaning = true;
-    }
-  }
-
-  return leftLeaning;
-}
-
-function isRightLeaning() {
-  let rightLeaning = false;
-
-  const rightLeaningNode = this.findRightLeaningNode();
-
-  if (rightLeaningNode !== null) {
-    const nonTerminalNode = rightLeaningNode, ///
-          leftLeaningNode = nonTerminalNode.findLeftLeaningNode();  ///
-
-    if (leftLeaningNode !== null) {
-      rightLeaning = true;
-    }
-  }
-
-  return rightLeaning;
-}
-
-function findLeftLeaningNode() {
-  let leftLeaningNode = null;
-
-  const nonSingular = this.isNonSingular();
-
-  if (nonSingular) {
-    this.forwardsSomeChildNode((childNode) => {
-      const childNodeNonTerminalNode = childNode.isNonTerminalNode();
-
-      if (childNodeNonTerminalNode) {
-        const nonTerminalNode = childNode,  ///
-              extremalDescendantNode = nonTerminalNode.retrieveExtremalDescendantNode();
-
-        leftLeaningNode = extremalDescendantNode;  ///
-      }
-
-      return true;
-    });
-  }
-
-  return leftLeaningNode;
-}
-
-function findRightLeaningNode() {
-  let rightLeaningNode = null;
-
-  const nonSingular = this.isNonSingular();
-
-  if (nonSingular) {
-    this.backwardsSomeChildNode((childNode) => {
-      const childNodeNonTerminalNode = childNode.isNonTerminalNode();
-
-      if (childNodeNonTerminalNode) {
-        const nonTerminalNode = childNode,  ///
-              extremalDescendantNode = nonTerminalNode.retrieveExtremalDescendantNode();
-
-        rightLeaningNode = extremalDescendantNode;  ///
-      }
-
-      return true;
-    });
-  }
-
-  return rightLeaningNode;
-}
-
-function retrieveExtremalAscendantNode() {
-  let extremalAscendantNode;
-
-  const irrelevantAscendantNode = this.retrieveIrrelevantAscendantNode();
-
-  if (irrelevantAscendantNode !== null) {
-    const irrelevantAscendantNodeParentNode = irrelevantAscendantNode.getParentNode();
-
-    extremalAscendantNode = irrelevantAscendantNodeParentNode; ///
-  } else {
-    extremalAscendantNode = this;  ///
-
-    const single = this.isSingle();
-
-    if (single) {
-      if (this.parentNode !== null) {
-        extremalAscendantNode = this.parentNode;  ///
-      }
-    }
-  }
-
-  return extremalAscendantNode;
-}
-
-function retrieveExtremalDescendantNode() {
-  let extremalDescendantNode;
-
-  const irrelevantDescendantNode = this.retrieveIrrelevantDescendantNode();
-
-  extremalDescendantNode = (irrelevantDescendantNode !== null) ?
-                              irrelevantDescendantNode :  ///
-                                this;
-
-  const singleChildNode = extremalDescendantNode.getSingleChildNode();
-
-  if (singleChildNode !== null) {
-    const singleChildNodeNonTerminalNode = singleChildNode.isNonTerminalNode();
-
-    if (singleChildNodeNonTerminalNode) {
-      extremalDescendantNode = singleChildNode;  ///
-    }
-  }
-
-  return extremalDescendantNode;
-}
-
-function retrieveIrrelevantAscendantNode() {
-  let irrelevantAscendantNode = null;
-
-  if (this.parentNode !== null) {
-    const parentNodeIrrelevant = this.parentNode.isIrrelevant();
-
-    if (parentNodeIrrelevant) {
-      irrelevantAscendantNode = this.parentNode.retrieveIrrelevantAscendantNode();
-
-      if (irrelevantAscendantNode === null) {
-        irrelevantAscendantNode = this.parentNode; ///
-      }
-    }
-  }
-
-  return irrelevantAscendantNode;
-}
-
-function retrieveIrrelevantDescendantNode() {
-  let irrelevantDescendantNode = null;
-
-  const singleChildNode = this.getSingleChildNode();
-
-  if (singleChildNode !== null) {
-    const singleChildNodeIrrelevant = singleChildNode.isIrrelevant();
-
-    if (singleChildNodeIrrelevant) {
-      irrelevantDescendantNode = singleChildNode.retrieveIrrelevantDescendantNode();
-
-      if (irrelevantDescendantNode === null) {
-        irrelevantDescendantNode = singleChildNode;  ///
-      }
-    }
-  }
-
-  return irrelevantDescendantNode;
-}
-
-function forEachExtremalDescendantNonTerminalNode(callback) {
+function forEachChildNonTerminalNode(callback) {
   this.forEachChildNode((childNode) => {
     const childNodeNonTerminalNode = childNode.isNonTerminalNode();
 
     if (childNodeNonTerminalNode) {
-      const nonTerminalNode = childNode,  ///
-            extremalDescendantNode = nonTerminalNode.retrieveExtremalDescendantNode();
+      const nonTerminalNode = childNode;  //.
 
-      callback(extremalDescendantNode);
+      callback(nonTerminalNode);
     }
   });
 }
@@ -423,75 +413,45 @@ function removeAllButLastChildNode() {
   return removedChildNodes;
 }
 
+function isWhollyUnprecedented() {
+  let whollyUnprecedented = false;
+
+  const unprecedented = this.isUnprecedented();
+
+  if (unprecedented) {
+    whollyUnprecedented = true;
+  } else {
+    this.forEachChildNonTerminalNode((childNonTerminalNode) => {
+      whollyUnprecedented = whollyUnprecedented || childNonTerminalNode.isWhollyUnprecedented();
+    });
+  }
+
+  return whollyUnprecedented;
+}
+
 const precedenceMixins = {
   rewrite,
-  mutate,
   balance,
-  leanLeft,
-  leanRight,
   tiltLeft,
   tiltRight,
   tiltLeftPass,
   tiltRightPass,
-  rotateLeft,
-  rotateRight,
   isLeftLeaning,
   isRightLeaning,
-  findLeftLeaningNode,
-  findRightLeaningNode,
-  retrieveExtremalAscendantNode,
-  retrieveExtremalDescendantNode,
-  retrieveIrrelevantAscendantNode,
-  retrieveIrrelevantDescendantNode,
-  forEachExtremalDescendantNonTerminalNode,
+  getLeafDescendantNode,
+  getBranchingDescendantNode,
+  getEffectiveDescendantNode,
+  getEffectiveAscendantNode,
+  retrieveLeftLeaningNode,
+  retrieveRightLeaningNode,
+  leanLeft,
+  leanRight,
+  rotateLeft,
+  rotateRight,
+  forEachChildNonTerminalNode,
   removeAllButFirstChildNode,
-  removeAllButLastChildNode
+  removeAllButLastChildNode,
+  isWhollyUnprecedented
 };
 
 export default precedenceMixins;
-
-function isPrecedented(nonTerminalNode) {
-  let precedented = true;
-
-  const intervening = nonTerminalNode.isIntervening();
-
-  if (!intervening) {
-    const unprecedented = nonTerminalNode.isUnprecedented();
-
-    if (unprecedented) {
-      precedented = false;
-    }
-  }
-
-  return precedented;
-}
-
-function isUnprecedented(nonTerminalNode) {
-  const precedented = isPrecedented(nonTerminalNode),
-        unprecedented = !precedented;
-
-  return unprecedented;
-}
-
-function isWhollyPrecedented(nonTerminalNode) {
-  let whollyPrecedented = true;
-
-  const precedented = isPrecedented(nonTerminalNode);
-
-  if (!precedented) {
-    whollyPrecedented = false;
-  } else {
-    nonTerminalNode.forEachExtremalDescendantNonTerminalNode((extremalDescendantNonTerminalNode) => {
-      whollyPrecedented = whollyPrecedented && isWhollyPrecedented(extremalDescendantNonTerminalNode);
-    });
-  }
-
-  return whollyPrecedented;
-}
-
-function isWhollyUnprecedented(nonTerminalNode) {
-  const whollyPrecedented = isWhollyPrecedented(nonTerminalNode),
-        whollyUnprecedented = !whollyPrecedented;
-
-  return whollyUnprecedented;
-}

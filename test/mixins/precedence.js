@@ -6,7 +6,7 @@ const { nodeQuery } = require("../helpers/query/utilities/query");
 
 const { compareParseTreeStrings, nodeFromBNFAndTokens, tokensFromEntriesAndContent } = testUtilities;
 
-describe("Precedence methods and mixins", () => {
+describe("Precedencemixins", () => {
   const entries = [
     {
       "unassigned": "^[^\\s]"
@@ -211,12 +211,12 @@ describe("Precedence methods and mixins", () => {
     describe("isSingle", () => {
       describe("a terminal node", () => {
         describe("with no parent", () => {
-          it("returns true", () => {
+          it("returns false", () => {
             const terminalNodeQuery = nodeQuery("/S/R/A/T/A1/T1/V/@unassigned"),
                   terminalNode = terminalNodeQuery(S).clone(),  ///
                   single = terminalNode.isSingle();
 
-            assert.isTrue(single);
+            assert.isFalse(single);
           });
         });
 
@@ -379,194 +379,10 @@ describe("Precedence methods and mixins", () => {
       });
     });
 
-    describe("isIrrelevant", () => {
-      describe("a terminal node", () => {
-        describe("with a parent", () => {
-          it("returns false", () => {
-            const terminalNodeQuery = nodeQuery("/S/R/A/T/@unassigned"),
-                  terminalNode = terminalNodeQuery(S),
-                  irrelevant = terminalNode.isIrrelevant();
-
-            assert.isFalse(irrelevant);
-          });
-        });
-      });
-
-      describe("a non-terminal node", () => {
-        describe("with no parent", () => {
-          it("returns false", () => {
-            const irrelevant = S.isIrrelevant();
-
-            assert.isFalse(irrelevant);
-          });
-        });
-
-        describe("single, singular and with intervening precedence", () => {
-          it("returns true", () => {
-            const irrelevant = A.isIrrelevant();
-
-            assert.isTrue(irrelevant);
-          });
-        });
-
-        describe("single, non-singluar and with non-intervening precedence", () => {
-          it("returns false", () => {
-            const irrelevant = T.isIrrelevant();
-
-            assert.isFalse(irrelevant);
-          });
-        });
-      });
-    });
-
-    describe("isRelevant", () => {
-      describe("a terminal node", () => {
-        describe("with a parent", () => {
-          it("returns true", () => {
-            const terminalNodeQuery = nodeQuery("/S/R/A/T/@unassigned"),
-                  terminalNode = terminalNodeQuery(S),
-                  relevant = terminalNode.isRelevant();
-
-            assert.isTrue(relevant);
-          });
-        });
-      });
-
-      describe("a non-terminal node", () => {
-        describe("with no parent", () => {
-          it("returns true", () => {
-            const relevant = S.isRelevant();
-
-            assert.isTrue(relevant);
-          });
-        });
-
-        describe("single, singular and with intervening precedence", () => {
-          it("returns false", () => {
-            const relevant = A.isRelevant();
-
-            assert.isFalse(relevant);
-          });
-        });
-
-        describe("single, non-singluar and with non-intervening precedence", () => {
-          it("returns true", () => {
-            const relevant = T.isRelevant();
-
-            assert.isTrue(relevant);
-          });
-        });
-      });
-    });
-
-    describe("retrieveIrrelevantDescendantNode", () => {
-      describe("a node with no single child node", () => {
-        it("returns null", () => {
-          const irrelevantDescendantNode = S.retrieveIrrelevantDescendantNode();
-
-          assert.isNull(irrelevantDescendantNode);
-        });
-      });
-
-      describe("a node with a single relevant parent node", () => {
-        it("returns null", () => {
-          const irrelevantDescendantNode = A.retrieveIrrelevantDescendantNode();
-
-          assert.isNull(irrelevantDescendantNode);
-        });
-      });
-    });
-
-    describe("retrieveIrrelevantAscendantNode", () => {
-      describe("a node with no parent", () => {
-        it("returns null", () => {
-          const irrelevantAscendantNode = S.retrieveIrrelevantAscendantNode();
-
-          assert.isNull(irrelevantAscendantNode);
-        });
-      });
-
-      describe("a node with a relevant parent node", () => {
-        it("returns null", () => {
-          const irrelevantAscendantNode = A.retrieveIrrelevantAscendantNode();
-
-          assert.isNull(irrelevantAscendantNode);
-        });
-      });
-    });
-
-    describe("retrieveExtremalDescendantNode", () => {
-      describe("a non-singular node", () => {
-        it("returns the node itself", () => {
-          const extremalDescendantNode = S.retrieveExtremalDescendantNode();
-
-          assert.equal(extremalDescendantNode, S);
-        });
-      });
-
-      describe("a singular node with a releavnt child", () => {
-        it("returns its child", () => {
-          const extremalDescendantNode = A.retrieveExtremalDescendantNode();
-
-          assert.equal(extremalDescendantNode, T);
-        });
-      });
-
-      describe("a singular node with an irreleavnt child", () => {
-        it("returns its grandchild", () => {
-          const extremalDescendantNode = R.retrieveExtremalDescendantNode();
-
-          assert.equal(extremalDescendantNode, T);
-        });
-      });
-
-      describe("a singular node with a terminal child", () => {
-        it("returns the node", () => {
-          const extremalDescendantNode = V.retrieveExtremalDescendantNode();
-
-          assert.equal(extremalDescendantNode, V);
-        });
-      });
-    });
-
-    describe("retrieveExtremalAscendantNode", () => {
-      describe("a node with no parent", () => {
-        it("returns the node itself", () => {
-          const extremalAscendantNode = S.retrieveExtremalAscendantNode();
-
-          assert.equal(extremalAscendantNode, S);
-        });
-      });
-
-      describe("a single, relevant node with a releavnt parent", () => {
-        it("returns its parent", () => {
-          const extremalAscendantNode = V.retrieveExtremalAscendantNode();
-
-          assert.equal(extremalAscendantNode, T1);
-        });
-      });
-
-      describe("a relevant node with an irreleavnt parent", () => {
-        it("returns its grandparent", () => {
-          const extremalAscendantNode = T.retrieveExtremalAscendantNode();
-
-          assert.equal(extremalAscendantNode, R);
-        });
-      });
-
-      describe("n irreleavnt node with a relevant parent", () => {
-        it("returns its grandparent", () => {
-          const extremalAscendantNode = A.retrieveExtremalAscendantNode();
-
-          assert.equal(extremalAscendantNode, R);
-        });
-      });
-    });
-
-    describe("findRightLeaningNode", () => {
+    describe("retrieveRightLeaningNode", () => {
       describe("an extremal ascendant node ", () => {
         it("returns the right extremal descendant node", () => {
-          const rightLeaningNode = T.findRightLeaningNode();
+          const rightLeaningNode = T.retrieveRightLeaningNode();
 
           assert.equal(rightLeaningNode, T1);
         });
@@ -574,14 +390,14 @@ describe("Precedence methods and mixins", () => {
 
       describe("an extremal descendant node ", () => {
         it("returns the right extremal descendant node", () => {
-          const rightLeaningNode = T.findRightLeaningNode();
+          const rightLeaningNode = T.retrieveRightLeaningNode();
 
           assert.equal(rightLeaningNode, T1);
         });
       });
     });
 
-    describe("findLeftLeaningNode", () => {
+    describe("retrieveLeftLeaningNode", () => {
       let T1;
 
       before(() => {
@@ -592,7 +408,7 @@ describe("Precedence methods and mixins", () => {
 
       describe("an extremal descendant node ", () => {
         it("returns the left extremal descendant node", () => {
-          const leftLeaningNode = T.findLeftLeaningNode();
+          const leftLeaningNode = T.retrieveLeftLeaningNode();
 
           assert.equal(leftLeaningNode, T1);
         });

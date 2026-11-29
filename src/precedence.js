@@ -88,29 +88,6 @@ export default class Precedence {
     return precedence;
   }
 
-  incorporate() {
-    let precedence;
-
-    if (!this.isolated) {
-      precedence = this;  ///
-    } else {
-      const intermediate = this.isIntermediate();
-
-      if (intermediate) {
-        precedence = null;
-      } else {
-        const strength = this.strength,
-              associativity = this.associativity,
-              intervening = this.intervening,
-              isolated = !this.isolated;
-
-        precedence = new Precedence(strength, associativity, intervening, isolated);
-      }
-    }
-
-    return precedence;
-  }
-
   asString() {
     let string;
 
