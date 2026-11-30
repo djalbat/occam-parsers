@@ -1,13 +1,15 @@
 "use strict";
 
 import { specialSymbols } from "occam-lexers";
+import { stringUtilities } from "necessary";
 
 import { EMPTY_STRING } from "./constants";
 import { some as linearSome } from "./utilities/linear";
 import { some as branchingSome } from "./utilities/branching";
 import { marginStringFromMarginWidth } from "./utilities/string";
 
-const { opaque: opaqueSpecialSymbol, semiOpaque: semiOpaqueSpecialSymbol } = specialSymbols;
+const { strlen } = stringUtilities,
+      { opaque: opaqueSpecialSymbol, semiOpaque: semiOpaqueSpecialSymbol } = specialSymbols;
 
 export default class Rule {
   constructor(name, opacity, definitions) {
@@ -128,8 +130,8 @@ export default class Rule {
           semicolonString = semicolonStringFromMultilineAndMaximumRuleNameLength(multiLine, maximumRuleNameLength),
           definitionsString = definitionsStringFromMultilineDefinitionsAndMaximumRuleNameLength(multiLine, this.definitions, maximumRuleNameLength),
           ruleName = this.name, ///
-          ruleNameLength = ruleName.length,
-          opacityStringLength = opacityString.length,
+          ruleNameLength = strlen(ruleName),
+          opacityStringLength = strlen(opacityString),
           marginWidth = maximumRuleNameLength - ruleNameLength - opacityStringLength,
           marginString = marginStringFromMarginWidth(marginWidth),
           string = `

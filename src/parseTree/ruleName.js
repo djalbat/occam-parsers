@@ -1,8 +1,12 @@
 "use strict";
 
+import { stringUtilities } from "necessary";
+
 import VerticalBranchParseTree from "./verticalBranch";
 
 import { stringFromStringNonTermionalNodeAndTokens } from "../utilities/parseTree";
+
+const { strlen } = stringUtilities;
 
 export default class RuleNameParseTree extends VerticalBranchParseTree {
   static fromNonTerminalNodeAndTokens(nonTerminalNode, tokens) {
@@ -17,7 +21,7 @@ export default class RuleNameParseTree extends VerticalBranchParseTree {
 
     string = stringFromStringNonTermionalNodeAndTokens(string, nonTerminalNode, tokens);
 
-    const stringLength = string.length,
+    const stringLength = strlen(string),
           verticalBranchParseTreeWidth = stringLength, ///
           verticalBranchParseTree = VerticalBranchParseTree.fromWidth(verticalBranchParseTreeWidth),
           verticalBranchPosition = verticalBranchParseTree.getVerticalBranchPosition(),

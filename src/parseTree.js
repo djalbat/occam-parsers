@@ -1,11 +1,12 @@
 "use strict";
 
-import { characters, arrayUtilities } from "necessary";
+import { characters, arrayUtilities, stringUtilities } from "necessary";
 
 import { EMPTY_STRING } from "./constants";
 import { marginStringFromMarginWidth } from "./utilities/string";
 
 const { last } = arrayUtilities,
+      { strlen} = stringUtilities,
       { NEW_LINE_CHARACTER } = characters;
 
 export default class ParseTree {
@@ -29,7 +30,7 @@ export default class ParseTree {
       width = 0;
     } else {
       const lastLine = last(this.lines),
-            lastLineLength = lastLine.length;
+            lastLineLength = strlen(lastLine);
 
       width = lastLineLength; ///
     }

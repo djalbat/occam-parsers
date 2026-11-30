@@ -1,15 +1,17 @@
 "use strict";
 
 import { specialSymbols } from "occam-lexers";
+import { stringUtilities } from "necessary";
 
 import VerticalBranchParseTree from "../parseTree/verticalBranch";
 
-const { backtick } = specialSymbols;
+const { strlen } = stringUtilities,
+      { backtick } = specialSymbols;
 
 class CutNodeParseTree extends VerticalBranchParseTree {
   static fromNothing() {
     const string = `${backtick}`,
-          stringLength = string.length,
+          stringLength = strlen(string),
           verticalBranchParseTreeWidth = stringLength, ///
           verticalBranchParseTree = VerticalBranchParseTree.fromWidth(verticalBranchParseTreeWidth),
           verticalBranchPosition = verticalBranchParseTree.getVerticalBranchPosition(),

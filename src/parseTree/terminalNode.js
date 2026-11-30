@@ -1,12 +1,14 @@
 "use strict";
 
 import { characters } from "necessary";
+import { stringUtilities } from "necessary";
 
 import VerticalBranchParseTree from "./verticalBranch";
 
 import { stringFromStringTerminalNodeAndTokens } from "../utilities/parseTree";
 
-const { NEW_LINE_CHARACTER, CARRIAGE_RETURN_CHARACTER } = characters;
+const { strlen } = stringUtilities,
+      { NEW_LINE_CHARACTER, CARRIAGE_RETURN_CHARACTER } = characters;
 
 export default class TerminalNodeParseTree extends VerticalBranchParseTree {
   static fromTerminalNodeAndTokens(terminalNode, tokens) {
@@ -19,7 +21,7 @@ export default class TerminalNodeParseTree extends VerticalBranchParseTree {
 
     string = stringFromStringTerminalNodeAndTokens(string, terminalNode, tokens);
 
-    const stringLength = string.length,
+    const stringLength = strlen(string),
           verticalBranchParseTreeWidth = stringLength, ///
           verticalBranchParseTree = VerticalBranchParseTree.fromWidth(verticalBranchParseTreeWidth),
           verticalBranchPosition = verticalBranchParseTree.getVerticalBranchPosition(),

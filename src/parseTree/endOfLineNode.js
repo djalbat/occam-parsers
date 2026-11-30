@@ -1,15 +1,17 @@
 "use strict";
 
 import { specialSymbols } from "occam-lexers";
+import { stringUtilities } from "necessary";
 
 import VerticalBranchParseTree from "./verticalBranch";
 
-const { endOfLine } = specialSymbols;
+const { strlen } = stringUtilities,
+      { endOfLine } = specialSymbols;
 
 export default class EndOfLineNodeParseTree extends VerticalBranchParseTree {
   static fromNothing() {
     const string = endOfLine, ///
-          stringLength = string.length,
+          stringLength = strlen(string),
           verticalBranchParseTreeWidth = stringLength, ///
           verticalBranchParseTree = VerticalBranchParseTree.fromWidth(verticalBranchParseTreeWidth),
           verticalBranchPosition = verticalBranchParseTree.getVerticalBranchPosition(),

@@ -1,15 +1,17 @@
 "use strict";
 
 import { specialSymbols } from "occam-lexers";
+import { stringUtilities } from "necessary";
 
 import VerticalBranchParseTree from "../parseTree/verticalBranch";
 
-const { epsilon } = specialSymbols;
+const { strlen } = stringUtilities,
+      { epsilon } = specialSymbols;
 
 class EpsilonNodeParseTree extends VerticalBranchParseTree {
   static fromNothing() {
     const string = epsilon, ///
-          stringLength = string.length,
+          stringLength = strlen(string),
           verticalBranchParseTreeWidth = stringLength, ///
           verticalBranchParseTree = VerticalBranchParseTree.fromWidth(verticalBranchParseTreeWidth),
           verticalBranchPosition = verticalBranchParseTree.getVerticalBranchPosition(),

@@ -1,8 +1,9 @@
 "use strict";
 
-import { arrayUtilities } from "necessary";
+import { arrayUtilities, stringUtilities } from "necessary";
 
-const { first, prune } = arrayUtilities;
+const { strlen } = stringUtilities,
+      { first, prune } = arrayUtilities;
 
 import { EMPTY_STRING } from "../constants";
 
@@ -11,10 +12,10 @@ export function rulesAsString(rules, multiLine) {
         const ruleName = rule.getName(),
               opacity = rule.getOpacity();
 
-        let ruleNameLength = ruleName.length;
+        let ruleNameLength = strlen(ruleName);
 
         if (opacity !== null) {
-          const opacityLength = opacity.length;
+          const opacityLength = strlen(opacity);
 
           ruleNameLength += opacityLength;
         }
