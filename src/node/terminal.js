@@ -321,6 +321,10 @@ export default class TerminalNode {
     return matches;
   }
 
+  isolate() {
+    ///
+  }
+
   rewrite(state) {
     const terminalNode = this;  ///
 
