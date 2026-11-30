@@ -37,12 +37,8 @@ export default class Precedence {
 
     const intervening = precedence.isIntervening();
 
-    if (false) {
-      ///
-    } else if (intervening) {
+    if (intervening) {
       compares = false;
-    } else if (this.isolated) {
-      compares = true;
     } else {
       const strength = precedence.getStrength(),
             associativity = precedence.getAssociativity();

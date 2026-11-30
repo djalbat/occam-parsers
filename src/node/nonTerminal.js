@@ -100,19 +100,25 @@ export default class NonTerminalNode {
   }
 
   getFlattenedChildNodes(flattenedChildNodes = []) {
-    const intervening = this.isIntervening();
+    const isolated = this.isIsolated();
 
-    if (intervening) {
-      this.childNodes.forEach((childNode) => {
-        childNode.getFlattenedChildNodes(flattenedChildNodes);
-      });
-    } else {
+    if (isolated) {
+      return;
+    }
+
+    const incorporated = this.isIncorporated();
+
+    if (incorporated) {
       const flattedChildNode = this;
 
       flattenedChildNodes.push(flattedChildNode);
+
+      return;
     }
 
-    return flattenedChildNodes;
+    this.childNodes.forEach((childNode) => {
+      childNode.getFlattenedChildNodes(flattenedChildNodes);
+    });
   }
 
   getFirstSignificantTokenIndex(tokens) {
@@ -235,6 +241,23 @@ export default class NonTerminalNode {
     }
 
     return intervening;
+  }
+
+  isIncorporated() {
+    const intervening = this.isIntervening(),
+          incorporated = !intervening;
+
+    return incorporated;
+  }
+
+  isIsolated() {
+    let isolated = false;
+
+    if (this.precedence !== null) {
+      isolated = this.precedence.isIsolated();
+    }
+
+    return isolated;
   }
 
   isRewritable() {
