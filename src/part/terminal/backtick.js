@@ -6,7 +6,7 @@ import Frame from "../../frame";
 import TerminalPart from "../../part/terminal";
 import TerminalNode from "../../node/terminal";
 
-const { escapedBacktick } = specialSymbols;
+const { backtick, escapedBacktick } = specialSymbols;
 
 export default class BacktickPart extends TerminalPart {
   isConsuming(ruleMap, visitedRules = [], checkForCutParts = false) {
@@ -26,7 +26,7 @@ export default class BacktickPart extends TerminalPart {
           significantToken = nextSignificantToken, ///
           content = significantToken.getContent();
 
-    if (content !== escapedBacktick) {
+    if (content !== backtick) {
       return back();
     }
 
