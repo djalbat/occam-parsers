@@ -13,9 +13,9 @@ describe("BNF", () => {
   describe("a BNF rule", () => {
     describe("content with a single rule", () => {
       const content = `
-
-        A  ::=  B ;
-
+      
+        A ::= B ; 
+        
       `;
 
       it("results in the requisite parse tree" , () => {

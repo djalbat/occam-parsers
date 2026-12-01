@@ -6,6 +6,7 @@ import NameBNFNode from "./node/bnf/name";
 import RuleBNFNode from "./node/bnf/rule";
 import ErrorBNFNode from "./node/bnf/error";
 import EpsilonBNFNode from "./node/bnf/epsilon";
+import BacktickBNFNode from "./node/bnf/backtick";
 import DocumentBNFNode from "./node/bnf/document";
 import RuleNameBNFNode from "./node/bnf/ruleName";
 import WildcardBNFNode from "./node/bnf/wildcard";
@@ -36,6 +37,7 @@ import { CUT_RULE_NAME,
          RULE_RULE_NAME,
          ERROR_RULE_NAME,
          EPSILON_RULE_NAME,
+         BACKTICK_RULE_NAME,
          DOCUMENT_RULE_NAME,
          WILDCARD_RULE_NAME,
          RULE_NAME_RULE_NAME,
@@ -67,6 +69,7 @@ const NonTerminalNodeMap = {
   [RULE_RULE_NAME]: RuleBNFNode,
   [ERROR_RULE_NAME]: ErrorBNFNode,
   [EPSILON_RULE_NAME]: EpsilonBNFNode,
+  [BACKTICK_RULE_NAME]: BacktickBNFNode,
   [DOCUMENT_RULE_NAME]: DocumentBNFNode,
   [WILDCARD_RULE_NAME]: WildcardBNFNode,
   [RULE_NAME_RULE_NAME]: RuleNameBNFNode,

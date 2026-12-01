@@ -2,6 +2,7 @@
 
 import CutPart from "./part/terminal/cut";
 import EpsilonPart from "./part/terminal/epsilon";
+import BacktickPart from "./part/terminal/backtick";
 import RuleNamePart from "./part/nonTerminal/ruleName";
 import WildcardPart from "./part/terminal/wildcard";
 import EndOfLinePart from "./part/terminal/endOfLine";
@@ -19,6 +20,7 @@ import SignificantTokenTypePart from "./part/terminal/significantTokenType";
 export default {
   CutPart,
   EpsilonPart,
+  BacktickPart,
   RuleNamePart,
   WildcardPart,
   EndOfLinePart,

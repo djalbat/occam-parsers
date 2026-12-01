@@ -1,23 +1,22 @@
 "use strict";
 
-import { specialSymbols } from "occam-lexers";
+import { types } from "occam-lexers";
 
 import Definition from "../definition";
-import StringLiteralPart from "../part/terminal/stringLiteral";
+import SignificantTokenTypePart from "../part/terminal/significantTokenType";
 
-const { backtick } = specialSymbols;
+const { backtickType } = types;
 
 export default class CutDefinition extends Definition {
   static fromNothing() {
-    const content = backtick, ///
-          backtickStringLiteralPart = StringLiteralPart.fromContent(content);
-
-    const parts = [
-            backtickStringLiteralPart
+    const significantTokenType = backtickType, ///
+          backtickSignificantTokenTypePart = SignificantTokenTypePart.fromSignificantTokenType(significantTokenType),
+          parts = [
+            backtickSignificantTokenTypePart
           ],
           precedence = null,
-          ruleDefinition = new CutDefinition(parts, precedence);
+          cutDefinition = new CutDefinition(parts, precedence);
 
-    return ruleDefinition;
+    return cutDefinition;
   }
 }

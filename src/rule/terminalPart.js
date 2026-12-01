@@ -5,6 +5,7 @@ import RuleNameDefinition from "../definition/ruleName";
 
 import { CUT_RULE_NAME,
          EPSILON_RULE_NAME,
+         BACKTICK_RULE_NAME,
          WILDCARD_RULE_NAME,
          END_OF_LINE_RULE_NAME,
          TERMINAL_PART_RULE_NAME,
@@ -26,6 +27,10 @@ export default class TerminalPartRule extends Rule {
     ruleName = EPSILON_RULE_NAME;
 
     const epsilonRuleNameDefinition = RuleNameDefinition.fromRuleName(ruleName);
+
+    ruleName = BACKTICK_RULE_NAME;
+
+    const backtickRuleNameDefinition = RuleNameDefinition.fromRuleName(ruleName);
 
     ruleName = WILDCARD_RULE_NAME;
 
@@ -57,6 +62,7 @@ export default class TerminalPartRule extends Rule {
             stringLiteralRuleNameDefinition,
             endOfLineRuleNameDefinition,
             wildcardRuleNameDefinition,
+            backtickRuleNameDefinition,
             epsilonRuleNameDefinition,
             cutRuleNameDefinition,
             noWhitespacePartRuleNameDefinition

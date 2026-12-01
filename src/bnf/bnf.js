@@ -38,9 +38,11 @@ const bnf = `
   
                                  |  wildcard
   
-                                 |  epsilon
+                                 |  backtick
   
                                  |  cut
+  
+                                 |  epsilon
   
                                  |  endOfLine
 
@@ -72,9 +74,11 @@ const bnf = `
       
       wildcard                 ::=  "." ;
 
+      backtick                 ::=  [escaped-backtick] ;
+
       epsilon                  ::=  "ε" ;
 
-      cut                      ::=  "\`" ;
+      cut                      ::=  [backtick] ;
 
       noWhitespace             ::=  "<NO_WHITESPACE>" ;                              
 

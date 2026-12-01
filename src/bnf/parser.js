@@ -11,6 +11,7 @@ import PartRule from "../rule/part";
 import RuleRule from "../rule/rule";
 import ErrorRule from "../rule/error";
 import EpsilonRule from "../rule/epsilon";
+import BacktickRule from "../rule/backtick";
 import DocumentRule from "../rule/document";
 import RuleNameRule from "../rule/ruleName";
 import WildcardRule from "../rule/wildcard";
@@ -84,6 +85,7 @@ export default class BNFParser {
           ruleRule = RuleRule.fromNothing(),
           errorRule = ErrorRule.fromNothing(),
           epsilonRule = EpsilonRule.fromNothing(),
+          bcaktickRule = BacktickRule.fromNothing(),
           documentRule = DocumentRule.fromNothing(),
           ruleNameRule = RuleNameRule.fromNothing(),
           wildcardRule = WildcardRule.fromNothing(),
@@ -114,6 +116,7 @@ export default class BNFParser {
             ruleRule,
             errorRule,
             epsilonRule,
+            bcaktickRule,
             documentRule,
             ruleNameRule,
             wildcardRule,

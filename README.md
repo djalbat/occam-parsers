@@ -45,31 +45,33 @@ part                     ::=  nonTerminalPart quantifier*
 nonTerminalPart          ::=  isolatedPart
 
                            |  choiceOfParts
-    
+
                            |  branchingParts
-    
+
                            |  sequenceOfParts
-    
+
                            |  ruleName
-    
+
                            ;
 
 terminalPart             ::=  significantTokenType
 
                            |  regularExpression
-    
+
                            |  stringLiteral
-    
+
                            |  wildcard
-    
+
+                           |  backtick
+
                            |  cut
 
                            |  epsilon
-    
+
                            |  endOfLine
-    
+
                            |  noWhitespace
-                          
+                      
                            ;
                       
 sequenceOfParts          ::=  "(" part part+ ")" ;
@@ -96,18 +98,20 @@ endOfLine                ::=  "<END_OF_LINE>" ;
 
 wildcard                 ::=  "." ;
 
+backtick                 ::=  [escaped-backtick] ;
+
 epsilon                  ::=  "ε" ;
 
-cut                      ::=  "`" ;
+cut                      ::=  [backtick] ;
 
 noWhitespace             ::=  "<NO_WHITESPACE>" ;                              
 
 quantifier               ::=  optionalQuantifier
 
                            |  oneOrMoreQuantifier
-    
+
                            |  zeroOrMoreQuantifier
-    
+
                            ;
 
 opacityModifier          ::=  <NO_WHITESPACE>( "." | ".." );

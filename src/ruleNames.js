@@ -6,6 +6,7 @@ export const PART_RULE_NAME = "part";
 export const RULE_RULE_NAME = "rule";
 export const ERROR_RULE_NAME = "error";
 export const EPSILON_RULE_NAME = "epsilon";
+export const BACKTICK_RULE_NAME = "backtick";
 export const DOCUMENT_RULE_NAME = "document";
 export const WILDCARD_RULE_NAME = "wildcard";
 export const RULE_NAME_RULE_NAME = "ruleName";
