@@ -6,7 +6,6 @@ import { specialSymbols } from "occam-lexers";
 import NonTerminalPart from "../../part/nonTerminal";
 
 import { emptyFrame } from "../../frame";
-import { incessantly } from "../../utilities/linear";
 import { BranchingPartsPartType } from "../../partTypes";
 import { every as branchingEvery  } from "../../utilities/branching";
 
@@ -47,23 +46,15 @@ export default class BranchingPartsPart extends NonTerminalPart {
 
     state = state.branch(); ///
 
-    incessantly(
-      (frame, state, forward, back) => {
-        return branchingEvery(this.parts, (part, frame, state, forward, back) => {
-          return part.parse(frame, state, forward, back);
-        }, emptyFrame, state, forward, back)
-      },
-      frame,
-      state,
-      (frame, state, back) => {
-        frame = this.compose(savedFrame, frame);
+    return branchingEvery(this.parts, (part, frame, state, forward, back) => {
+      return part.parse(frame, state, forward, back);
+    }, emptyFrame, state, (frame, state, back) => {
+      frame = this.compose(savedFrame, frame);
 
-        state = state.prune();  ///
+      state = state.prune();  ///
 
-        return forward(frame, state, back);
-      },
-      back
-    );
+      return forward(frame, state, back);
+    }, back);
   }
 
   asString() {

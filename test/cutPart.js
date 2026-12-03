@@ -11,7 +11,29 @@ describe("Cut part", () => {
     }
   ];
 
-  describe("cut part after a terminal in a definition", () => {
+  describe("a linear cut", () => {
+    const bnf = `
+  
+      C ::= "=" \` T ;
+              
+      T ::= A C* ;
+      
+      A ::= . ;
+                 
+    `;
+
+    describe("content that will not parse", () => {
+      const content = "=3";
+
+      it("succeeds in parsing" , () => {
+        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+
+        assert.isNotNull(node);
+      });
+    });
+  });
+
+  describe("a branching cut", () => {
     const bnf = `
   
       S ::= ( T... "." ) ;
@@ -35,21 +57,77 @@ describe("Cut part", () => {
     });
   });
 
-  describe("cut part outside of bramching", () => {
+  describe("a nested, direct cut", () => {
     const bnf = `
-  
-      C ::= "=" \` T ;
-              
-      T ::= A C* ;
+    
+      S  ::= ( T ... "." ) ;
+
+      T  ::= _T ;
+
+      _T ::= T_ T~? ;
+
+      T_ ::= /[a-z]/ 
       
-      A ::= . ;
-                 
+           | /[0-9]/
+           
+           ;
+
+      T~ ::= <NO_WHITESPACE>_T
+      
+           | "^" _T
+      
+           | "+" \` _T
+           
+           ; 
+    
     `;
 
-    describe("content that will not parse", () => {
-      const content = "=3";
+    describe("content that will parse", () => {
+      const content = "233x^4 + 2341^4 + 123x^4 + 3254x^3 + 34x^2 + 333x + 3.";
 
-      it("succeeds in parsing" , () => {
+      it("parses" , () => {
+        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+
+        assert.isNotNull(node);
+      });
+    });
+
+    describe("content that will not parse", () => {
+      const content = "2341^4 + 123x^4 + 3254x^3 + 34x^2 + 333x + 3|";
+
+      it("parses" , () => {
+        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+
+        assert.isNull(node);
+      });
+    });
+  });
+
+  describe("a nested, indirect cut", () => {
+    const bnf = `
+    
+      S ::= ( R ... "." ) ;
+
+      R ::= A "!" A 
+      
+          | E 
+          
+          ;
+
+      E ::= A "=" A ;
+
+      A ::= T ;
+
+      T ::= V ( ";" \` A )? ;
+
+      V ::= /[a-z]/ ;
+    
+    `;
+
+    describe("content that will parse", () => {
+      const content = "t;r = t.";
+
+      it("parses" , () => {
         const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
 
         assert.isNotNull(node);

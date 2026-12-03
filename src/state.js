@@ -1,11 +1,16 @@
 "use strict";
 
+import { arrayUtilities } from "necessary";
+
+const { last } = arrayUtilities;
+
 export default class State {
-  constructor(parser, tokens, index, branches) {
+  constructor(parser, tokens, index, branches, ruleNames) {
     this.parser = parser;
     this.tokens = tokens;
     this.index = index;
     this.branches = branches;
+    this.ruleNames = ruleNames;
   }
 
   getParser() {
@@ -22,6 +27,10 @@ export default class State {
 
   getBranches() {
     return this.branches;
+  }
+
+  getRuleNames() {
+    return this.ruleNames;
   }
 
   isBranching() {
@@ -69,6 +78,22 @@ export default class State {
     return nextSignificantToken;
   }
 
+  matchRuleName(ruleName) {
+    let ruleNameMatches = false;
+
+    const length = this.ruleNames.length;
+
+    if (length > 0) {
+      const lastRuleName = last(this.ruleNames);
+
+      if (ruleName === lastRuleName) {
+        ruleNameMatches = true;
+      }
+    }
+
+    return ruleNameMatches;
+  }
+
   advance() {
     const nextSignificantToken = this.getNextSignificantToken();
 
@@ -87,7 +112,10 @@ export default class State {
     }
 
     const branches = this.branches,
-          state = new State(this.parser, this.tokens, index, branches);
+          ruleNames = [
+            ...this.ruleNames
+          ],
+          state = new State(this.parser, this.tokens, index, branches, ruleNames);
 
     return state;
   }
@@ -95,7 +123,10 @@ export default class State {
   branch() {
     const index = this.index,
           branches = this.branches + 1,
-          state = new State(this.parser, this.tokens, index, branches);
+          ruleNames = [
+            ...this.ruleNames
+          ],
+          state = new State(this.parser, this.tokens, index, branches, ruleNames);
 
     return state;
   }
@@ -103,7 +134,38 @@ export default class State {
   prune() {
     const index = this.index,
           branches = this.branches - 1,
-          state = new State(this.parser, this.tokens, index, branches);
+          ruleNames = [
+            ...this.ruleNames
+          ],
+          state = new State(this.parser, this.tokens, index, branches, ruleNames);
+
+    return state;
+  }
+
+  push(ruleName) {
+    const index = this.index,
+          branches = this.branches,
+          ruleNames = [
+            ...this.ruleNames
+          ];
+
+    ruleNames.push(ruleName);
+
+    const state = new State(this.parser, this.tokens, index, branches, ruleNames);
+
+    return state;
+  }
+
+  pop() {
+    const index = this.index,
+          branches = this.branches,
+          ruleNames = [
+            ...this.ruleNames
+          ];
+
+    ruleNames.pop();
+
+    const state = new State(this.parser, this.tokens, index, branches, ruleNames);
 
     return state;
   }
@@ -115,7 +177,8 @@ export default class State {
                     0 :
                       tokensLength, ///
           branches = 0,
-          state = new State(parser, tokens, index, branches);
+          ruleNames = [],
+          state = new State(parser, tokens, index, branches, ruleNames);
 
     return state;
   }

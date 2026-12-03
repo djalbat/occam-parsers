@@ -127,6 +127,12 @@ export function incessantly(callback, ...initialArguments) {
       return back();
     }
 
+    const claimed = cut.isClaimed();
+
+    if (!claimed) {
+      return back(cut);
+    }
+
     nextCut = cut; ///
   }
 }

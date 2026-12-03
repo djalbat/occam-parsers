@@ -3,6 +3,7 @@
 import { specialSymbols } from "occam-lexers";
 import { stringUtilities } from "necessary";
 
+import { incessantly } from "./utilities/linear";
 import { EMPTY_STRING } from "./constants";
 import { some as linearSome } from "./utilities/linear";
 import { some as branchingSome } from "./utilities/branching";
@@ -113,12 +114,32 @@ export default class Rule {
     const rule = this,
           branching = state.isBranching(),
           some = branching ?
-                  branchingSome :
-                    linearSome;
+                   branchingSome :
+                     linearSome;
 
-    return some(this.definitions, (definition, frame, state, forward, back) => {
-      return definition.parse(rule, frame, state, forward, back);
-    }, frame, state, forward, back);
+    state = state.push(this.name);
+
+    incessantly(
+      (frame, state, forward, back) => {
+        return some(this.definitions, (definition, frame, state, forward, back) => {
+          return definition.parse(rule, frame, state, forward, back);
+        }, frame, state, forward, back);
+      },
+      frame,
+      state,
+      (frame, state, back) => {
+        state = state.pop();
+
+        return forward(frame, state, back);
+      },
+      (cut) => {
+        if (cut) {
+          cut = cut.claim(this.name);
+        }
+
+        return back(cut);
+      }
+    );
   }
 
   asString(maximumRuleNameLength, multiLine = true) {
