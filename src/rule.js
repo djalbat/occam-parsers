@@ -123,7 +123,13 @@ export default class Rule {
       (frame, state, forward, back) => {
         return some(this.definitions, (definition, frame, state, forward, back) => {
           return definition.parse(rule, frame, state, forward, back);
-        }, frame, state, forward, back);
+        }, frame, state, forward, (cut) => {
+          if (cut) {
+            cut = cut.claim(this.name);
+          }
+
+          return back(cut);
+        });
       },
       frame,
       state,
@@ -132,13 +138,7 @@ export default class Rule {
 
         return forward(frame, state, back);
       },
-      (cut) => {
-        if (cut) {
-          cut = cut.claim(this.name);
-        }
-
-        return back(cut);
-      }
+      back
     );
   }
 

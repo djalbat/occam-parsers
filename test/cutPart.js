@@ -57,7 +57,7 @@ describe("Cut part", () => {
     });
   });
 
-  describe("a nested, direct cut", () => {
+  describe("a branching, nested, direct cut", () => {
     const bnf = `
     
       S  ::= ( T ... "." ) ;
@@ -93,7 +93,7 @@ describe("Cut part", () => {
     });
 
     describe("content that will not parse", () => {
-      const content = "2341^4 + 123x^4 + 3254x^3 + 34x^2 + 333x + 3|";
+      const content = "123x^4 + 3254x^3 + 34x^2 + 333x + 3|";
 
       it("parses" , () => {
         const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
@@ -103,7 +103,7 @@ describe("Cut part", () => {
     });
   });
 
-  describe("a nested, indirect cut", () => {
+  describe("a branching, nested, indirect cut", () => {
     const bnf = `
     
       S ::= ( R ... "." ) ;
@@ -128,6 +128,36 @@ describe("Cut part", () => {
       const content = "t;r = t.";
 
       it("parses" , () => {
+        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+
+        assert.isNotNull(node);
+      });
+    });
+  });
+
+  describe("a branching entrenched cut", () => {
+    const bnf = `
+  
+      S ::= ( R... "." ) ;
+
+      R  ::=  "∀" \` T R
+      
+           |  E 
+          
+           ;
+      
+      T ::=  V ;
+      
+      E ::=  T "=" T ;
+      
+      V ::=  . ;
+
+    `;
+
+    describe("content that will parse", () => {
+      const content = "∀n n = n.";
+
+      it("succeeds in parsing" , () => {
         const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
 
         assert.isNotNull(node);
