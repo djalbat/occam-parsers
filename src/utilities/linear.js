@@ -1,36 +1,37 @@
 "use strict";
 
+import { thunk } from "../utilities/stack";
+
 export function some(array, callback, ...initialArguments) {
   const back = initialArguments.pop(),
         forward = initialArguments.pop(),
         length = array.length;
 
-  let success = false,
-      finalArguments;
+  function next(index) {
+    if (index === length) {
+      return thunk(back);
+    }
 
-  for (let index = 0; index < length; index++) {
     const element = array[index];
 
-    callback(element, ...initialArguments, (...callbackArguments) => {
-      callbackArguments.pop();
+    return thunk(
+      callback,
+      element,
+      ...initialArguments,
+      (...callbackArguments) => {
+        callbackArguments.pop();
 
-      finalArguments = callbackArguments; ///
-
-      success = true;
-    }, () => {
-      ///
-    });
-
-    if (success) {
-      break;
-    }
+        return thunk(forward, ...callbackArguments, back);
+      },
+      () => {
+        return thunk(next, index + 1);
+      }
+    );
   }
 
-  if (!success) {
-    return back();
-  }
+  const index = 0;
 
-  return forward(...finalArguments, back);
+  return thunk(next, index);
 }
 
 export function every(array, callback, ...initialArguments) {
@@ -38,67 +39,62 @@ export function every(array, callback, ...initialArguments) {
         forward = initialArguments.pop(),
         length = array.length;
 
-  let success = true,
-      nextArguments = initialArguments, ///
-      finalArguments;
+  function next(index, ...nextArguments) {
+    if (index === length) {
+      return thunk(forward, ...nextArguments, back);
+    }
 
-  for (let index = 0; index < length; index++) {
     const element = array[index];
 
-    callback(element, ...nextArguments, (...callbackArguments) => {
-      callbackArguments.pop();
+    return thunk(
+      callback,
+      element,
+      ...nextArguments,
+      (...forwardArguments) => {
+        forwardArguments.pop();
 
-      nextArguments = callbackArguments;  ///
-    }, () => {
-      success = false;
-    });
-
-    if (!success) {
-      break;
-    }
+        return thunk(next, index + 1, ...forwardArguments);
+      },
+      back
+    );
   }
 
-  if (!success) {
-    return back();
-  }
+  const index = 0;
 
-  finalArguments = nextArguments; //
-
-  return forward(...finalArguments, back);
+  return thunk(next, index, ...initialArguments);
 }
 
 export function repeatedly(element, limit, strict, callback, ...initialArguments) {
   const back = initialArguments.pop(),
         forward = initialArguments.pop();
 
-  let count = 0,
-      success = true,
-      nextArguments = initialArguments, ///
-      finalArguments;
-
-  while (count < limit) {
-    callback(element, ...nextArguments, (...callbackArguments) => {
-      callbackArguments.pop();
-
-      nextArguments = callbackArguments;  ///
-    }, () => {
-      success = false;
-    });
-
-    if (!success) {
-      break;
+  function next(count, ...nextArguments) {
+    if (count === limit) {
+      return thunk(forward, ...nextArguments, back);
     }
 
-    count++;
+    const initial = (count === 0);
+
+    return thunk(
+      callback,
+      element,
+      ...nextArguments,
+      (...forwardArguments) => {
+        forwardArguments.pop();
+
+        return thunk(next, count + 1, ...forwardArguments);
+      },
+      () => {
+        if (strict && initial) {
+          return thunk(back);
+        }
+
+        return thunk(forward, ...nextArguments, back);
+      }
+    );
   }
 
-  const initial = (count === 0);
+  const count = 0;
 
-  if (strict && initial) {
-    return back();
-  }
-
-  finalArguments = nextArguments; //
-
-  return forward(...finalArguments, back);
+  return thunk(next, count, ...initialArguments);
 }

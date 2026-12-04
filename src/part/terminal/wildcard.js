@@ -6,6 +6,8 @@ import Frame from "../../frame";
 import TerminalPart from "../../part/terminal";
 import TerminalNode from "../../node/terminal";
 
+import { thunk } from "../../utilities/stack";
+
 const { wildcard } = specialSymbols;
 
 export default class WildcardPart extends TerminalPart {
@@ -19,7 +21,7 @@ export default class WildcardPart extends TerminalPart {
     const stateEmpty = state.isEmpty();
 
     if (stateEmpty) {
-      return back();
+      return thunk(back);
     }
 
     const nextSignificantToken = state.getNextSignificantToken(),
@@ -32,7 +34,7 @@ export default class WildcardPart extends TerminalPart {
 
     frame = this.compose(frame, partFrame);
 
-    return forward(frame, state, back);
+    return thunk(forward, frame, state, back);
   }
 
   asString() {

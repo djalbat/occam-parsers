@@ -2,6 +2,7 @@
 
 import NonTerminalPart from "../../part/nonTerminal";
 
+import { thunk } from "../../utilities/stack";
 import { emptyFrame } from "../../frame";
 import { every as linearEvery  } from "../../utilities/linear";
 import { every as branchingEvery  } from "../../utilities/branching";
@@ -50,11 +51,13 @@ export default class SequenceOfPartsPart extends NonTerminalPart {
                       linearEvery;
 
     return every(this.parts, (part, frame, state, forward, back) => {
-      return part.parse(frame, state, forward, back);
+      const parsePart = part.parse.bind(part);
+
+      return thunk(parsePart, frame, state, forward, back);
     }, emptyFrame, state, (frame, state, back) => {
       frame = this.compose(savedFrame, frame);
 
-      return forward(frame, state, back);
+      return thunk(forward, frame, state, back);
     }, back);
   }
 

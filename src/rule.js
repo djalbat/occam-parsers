@@ -3,6 +3,7 @@
 import { specialSymbols } from "occam-lexers";
 import { stringUtilities } from "necessary";
 
+import { thunk } from "./utilities/stack";
 import { EMPTY_STRING } from "./constants";
 import { some as linearSome } from "./utilities/linear";
 import { some as branchingSome } from "./utilities/branching";
@@ -112,13 +113,11 @@ export default class Rule {
   claimCut(cut) {
     let cutClaimed = false;
 
-    if (cut) {
-      const ruleName = this.name, ///
-            ruleNameMatches = cut.matchRuleName(ruleName);
+    const ruleName = this.name, ///
+          ruleNameMatches = cut.matchRuleName(ruleName);
 
-      if (ruleNameMatches) {
-        cutClaimed = true;
-      }
+    if (ruleNameMatches) {
+      cutClaimed = true;
     }
 
     return cutClaimed;
@@ -131,32 +130,32 @@ export default class Rule {
                    branchingSome :
                      linearSome;
 
-    let claimedCut = null;
-
     state = state.push(this.name);
 
-    some(this.definitions, (definition, frame, state, forward, back) => {
-      return definition.parse(rule, frame, state, forward, back);
+    return some(this.definitions, (definition, frame, state, forward, back) => {
+      const parseDefinition = definition.parse.bind(definition);
+
+      return thunk(parseDefinition, rule, frame, state, forward, back);
     }, frame, state, (frame, state, back) => {
       state = state.pop();
 
-      return forward(frame, state, back);
+      return thunk(forward, frame, state, back);
     }, (cut) => {
-      const cutClaimed = this.claimCut(cut);
+      if (cut) {
+        const cutClaimed = this.claimCut(cut);
 
-      if (!cutClaimed) {
-        return back(cut);
+        if (cutClaimed) {
+          const cutArguments = cut.getArguments(),
+                forward = cutArguments.pop();
+
+          return thunk(forward, ...cutArguments, back);
+        }
+
+        return thunk(back, cut);
       }
 
-      claimedCut = cut; ///
+      return thunk(back);
     });
-
-    if (claimedCut !== null) {
-      const cutArguments = claimedCut.getArguments(),
-            forward = cutArguments.pop();
-
-      return forward(...cutArguments, back);
-    }
   }
 
   asString(maximumRuleNameLength, multiLine = true) {

@@ -4,6 +4,8 @@ import Frame from "../../frame";
 import TerminalPart from "../../part/terminal";
 import TerminalNode from "../../node/terminal";
 
+import { thunk } from "../../utilities/stack";
+
 export default class SignificantTokenTypePart extends TerminalPart {
   constructor(significantTokenType) {
     super();
@@ -25,7 +27,7 @@ export default class SignificantTokenTypePart extends TerminalPart {
     const stateEmpty = state.isEmpty();
 
     if (stateEmpty) {
-      return back();
+      return thunk(back);
     }
 
     const nextSignificantToken = state.getNextSignificantToken(),
@@ -33,7 +35,7 @@ export default class SignificantTokenTypePart extends TerminalPart {
           significantTokenType = significantToken.getType();
 
     if (significantTokenType !== this.significantTokenType) {
-      return back();
+      return thunk(back);
     }
 
     const terminalNode = TerminalNode.fromSignificantToken(significantToken),
@@ -44,7 +46,7 @@ export default class SignificantTokenTypePart extends TerminalPart {
 
     frame = this.compose(frame, partFrame);
 
-    return forward(frame, state, back);
+    return thunk(forward, frame, state, back);
   }
 
   asString() {

@@ -2,6 +2,7 @@
 
 import Frame from "./frame";
 
+import { thunk } from "./utilities/stack";
 import { emptyFrame } from "./frame";
 import { EMPTY_STRING } from "./constants";
 import { every as linearEvery  } from "./utilities/linear";
@@ -53,17 +54,19 @@ export default class Definition {
                       linearEvery;
 
     return every(this.parts, (part, frame, state, forward, back) => {
-      return part.parse(frame, state, forward, back);
+      const parsePart = part.parse.bind(part);
+
+      return thunk(parsePart, frame, state, forward, back);
     }, emptyFrame, state, (frame, state, back) => {
       const definition = this;  ///
 
       frame = this.compose(rule, definition, savedFrame, frame, state);  ///
 
       if (frame === null) {
-        return back();
+        return thunk(back);
       }
 
-      return forward(frame, state, back);
+      return thunk(forward, frame, state, back);
     }, back);
   }
 

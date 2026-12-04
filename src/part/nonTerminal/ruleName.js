@@ -2,6 +2,7 @@
 
 import NonTerminalPart from "../../part/nonTerminal";
 
+import { thunk } from "../../utilities/stack";
 import { RuleNamePartType } from "../../partTypes";
 
 export default class RuleNamePart extends NonTerminalPart {
@@ -43,10 +44,12 @@ export default class RuleNamePart extends NonTerminalPart {
     const rule = state.findRule(this.ruleName);
 
     if (rule === null) {
-      return back();
+      return thunk(back);
     }
 
-    return rule.parse(frame, state, forward, back);
+    const parseRule = rule.parse.bind(rule);
+
+    return thunk(parseRule, frame, state, forward, back);
   }
 
   asString() {

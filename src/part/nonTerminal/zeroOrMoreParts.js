@@ -4,6 +4,7 @@ import { specialSymbols } from "occam-lexers";
 
 import NonTerminalPart from "../../part/nonTerminal";
 
+import { thunk } from "../../utilities/stack";
 import { ZeroOrMorePartsPartType } from "../../partTypes";
 import { repeatedly as linearRepeatedly } from "../../utilities/linear";
 import { repeatedly as branchingRepeatedly } from "../../utilities/branching";
@@ -42,7 +43,9 @@ export default class ZeroOrMorePartsPart extends NonTerminalPart {
                            linearRepeatedly;
 
     return repeatedly(this.part, limit, strict, (part, frame, state, forward, back) => {
-      return part.parse(frame, state, forward, back);
+      const parsePart = part.parse.bind(part);
+
+      return thunk(parsePart, frame, state, forward, back);
     }, frame, state, forward, back);
   }
 

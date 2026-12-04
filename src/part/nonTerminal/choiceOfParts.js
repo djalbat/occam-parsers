@@ -2,6 +2,7 @@
 
 import NonTerminalPart from "../../part/nonTerminal";
 
+import { thunk } from "../../utilities/stack";
 import { some as linearSome } from "../../utilities/linear";
 import { some as branchingSome } from "../../utilities/branching";
 import { ChoiceOfPartsPartType } from "../../partTypes";
@@ -68,7 +69,9 @@ export default class ChoiceOfPartsPart extends NonTerminalPart {
                      linearSome;
 
     return some(this.partChoices, (partChoice, frame, state, forward, back) => {
-      return partChoice.parse(frame, state, forward, back);
+      const parsePartChoice = partChoice.parse.bind(partChoice);
+
+      return thunk(parsePartChoice, frame, state, forward, back);
     }, frame, state, forward, back);
   }
 

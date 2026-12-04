@@ -4,6 +4,7 @@ import Frame from "./frame";
 
 import { emptyFrame } from "./frame";
 import { EMPTY_STRING } from "./constants";
+import {thunk} from "./utilities/stack";
 
 export default class PartChoice {
   constructor(part, precedence) {
@@ -24,12 +25,13 @@ export default class PartChoice {
   isConsuming(ruleMap, visitedRules = []) { return this.part.isConsuming(ruleMap, visitedRules); }
 
   parse(frame, state, forward, back) {
-    const savedFrame = frame; ///
+    const savedFrame = frame, ///
+          parsePart = this.part.parse.bind(this.part);
 
-    return this.part.parse(emptyFrame, state, (frame, state, back) => {
+    return thunk(parsePart, emptyFrame, state, (frame, state, back) => {
       frame = this.compose(savedFrame, frame);
 
-      return forward(frame, state, back);
+      return thunk(forward, frame, state, back);
     }, back);
   }
 

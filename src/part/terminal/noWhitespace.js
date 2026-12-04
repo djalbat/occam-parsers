@@ -6,6 +6,8 @@ import Frame from "../../frame";
 import TerminalPart from "../../part/terminal";
 import NoWhitespaceNode from "../../node/terminal/noWhitespace";
 
+import { thunk } from "../../utilities/stack";
+
 const { noWhitespace } = specialSymbols;
 
 export default class NoWhitespacePart extends TerminalPart {
@@ -25,13 +27,13 @@ export default class NoWhitespacePart extends TerminalPart {
     const stateEmpty = state.isEmpty();
 
     if (stateEmpty) {
-      return back();
+      return thunk(back);
     }
 
     const nextTokenWhitespaceToken = state.isNextTokenWhitespaceToken();
 
     if (nextTokenWhitespaceToken) {
-      return back();
+      return thunk(back);
     }
 
     const noWhitespaceNode = NoWhitespaceNode.fromNothing(),
@@ -40,7 +42,7 @@ export default class NoWhitespacePart extends TerminalPart {
 
     frame = this.compose(frame, partFrame);
 
-    return forward(frame, state, back);
+    return thunk(forward, frame, state, back);
   }
 
   asString() {
