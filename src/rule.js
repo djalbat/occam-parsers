@@ -3,7 +3,6 @@
 import { specialSymbols } from "occam-lexers";
 import { stringUtilities } from "necessary";
 
-import { incessantly } from "./utilities/linear";
 import { EMPTY_STRING } from "./constants";
 import { some as linearSome } from "./utilities/linear";
 import { some as branchingSome } from "./utilities/branching";
@@ -111,14 +110,18 @@ export default class Rule {
   NonTerminalNodeFromRuleName(ruleName, state) { return state.NonTerminalNodeFromRuleName(ruleName); }
 
   claimCut(cut) {
-    const ruleName = this.name, ///
-          ruleNameMatches = cut.matchRuleName(ruleName);
+    let cutClaimed = false;
 
-    if (ruleNameMatches) {
-      cut = cut.claim();
+    if (cut) {
+      const ruleName = this.name, ///
+            ruleNameMatches = cut.matchRuleName(ruleName);
+
+      if (ruleNameMatches) {
+        cutClaimed = true;
+      }
     }
 
-    return cut;
+    return cutClaimed;
   }
 
   parse(frame, state, forward, back) {
@@ -128,29 +131,32 @@ export default class Rule {
                    branchingSome :
                      linearSome;
 
+    let claimedCut = null;
+
     state = state.push(this.name);
 
-    incessantly(
-      (frame, state, forward, back) => {
-        return some(this.definitions, (definition, frame, state, forward, back) => {
-          return definition.parse(rule, frame, state, forward, back);
-        }, frame, state, forward, (cut) => {
-          if (cut) {
-            cut = this.claimCut(cut);
-          }
+    some(this.definitions, (definition, frame, state, forward, back) => {
+      return definition.parse(rule, frame, state, forward, back);
+    }, frame, state, (frame, state, back) => {
+      state = state.pop();
 
-          return back(cut);
-        });
-      },
-      frame,
-      state,
-      (frame, state, back) => {
-        state = state.pop();
+      return forward(frame, state, back);
+    }, (cut) => {
+      const cutClaimed = this.claimCut(cut);
 
-        return forward(frame, state, back);
-      },
-      back
-    );
+      if (!cutClaimed) {
+        return back(cut);
+      }
+
+      claimedCut = cut; ///
+    });
+
+    if (claimedCut !== null) {
+      const cutArguments = claimedCut.getArguments(),
+            forward = cutArguments.pop();
+
+      return forward(...cutArguments, back);
+    }
   }
 
   asString(maximumRuleNameLength, multiLine = true) {
