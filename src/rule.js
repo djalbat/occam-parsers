@@ -110,6 +110,17 @@ export default class Rule {
 
   NonTerminalNodeFromRuleName(ruleName, state) { return state.NonTerminalNodeFromRuleName(ruleName); }
 
+  claimCut(cut) {
+    const ruleName = this.name, ///
+          ruleNameMatches = cut.matchRuleName(ruleName);
+
+    if (ruleNameMatches) {
+      cut = cut.claim();
+    }
+
+    return cut;
+  }
+
   parse(frame, state, forward, back) {
     const rule = this,
           branching = state.isBranching(),
@@ -125,7 +136,7 @@ export default class Rule {
           return definition.parse(rule, frame, state, forward, back);
         }, frame, state, forward, (cut) => {
           if (cut) {
-            cut = cut.claim(this.name);
+            cut = this.claimCut(cut);
           }
 
           return back(cut);

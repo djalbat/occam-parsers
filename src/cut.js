@@ -30,17 +30,9 @@ export default class Cut {
 
   matchRuleName(ruleName) { return this.state.matchRuleName(ruleName); }
 
-  claim(name) {
-    let cut = this; ///
-
-    const ruleName = name,  ///
-          ruleNameMatches = this.matchRuleName(ruleName);
-
-    if (ruleNameMatches) {
-      const claimed = true;
-
-      cut = new Cut(this.frame, this.state, this.forward, claimed);
-    }
+  claim() {
+    const claimed = true,
+          cut = new Cut(this.frame, this.state, this.forward, claimed);
 
     return cut;
   }
