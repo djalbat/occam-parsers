@@ -5,6 +5,7 @@ import { specialSymbols } from "occam-lexers";
 
 import NonTerminalPart from "../../part/nonTerminal";
 
+import { thunk } from "../../utilities/stack";
 import { emptyFrame } from "../../frame";
 import { BranchingPartsPartType } from "../../partTypes";
 import { every as branchingEvery  } from "../../utilities/branching";
@@ -53,7 +54,7 @@ export default class BranchingPartsPart extends NonTerminalPart {
 
       state = state.prune();  ///
 
-      return forward(frame, state, back);
+      return thunk(forward, frame, state, back);
     }, back);
   }
 

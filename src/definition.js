@@ -54,9 +54,7 @@ export default class Definition {
                       linearEvery;
 
     return every(this.parts, (part, frame, state, forward, back) => {
-      const parsePart = part.parse.bind(part);
-
-      return thunk(parsePart, frame, state, forward, back);
+      return part.parse(frame, state, forward, back);
     }, emptyFrame, state, (frame, state, back) => {
       const definition = this;  ///
 

@@ -6,6 +6,8 @@ import Frame from "../../frame";
 import TerminalPart from "../../part/terminal";
 import EndOfLineNode from "../../node/terminal/endOfLine";
 
+import { thunk } from "../../utilities/stack";
+
 const { endOfLine } = specialSymbols;
 
 export default class EndOfLinePart extends TerminalPart {
@@ -19,7 +21,7 @@ export default class EndOfLinePart extends TerminalPart {
     const stateEmpty = state.isEmpty();
 
     if (stateEmpty) {
-      return back();
+      return thunk(back);
     }
 
     const nextSignificantToken = state.getNextSignificantToken(),
@@ -27,7 +29,7 @@ export default class EndOfLinePart extends TerminalPart {
           significantTokenEndOfLineToken = significantToken.isEndOfLineToken();
 
     if (!significantTokenEndOfLineToken) {
-      return back();
+      return thunk(back);
     }
 
     const endOfLineNode = EndOfLineNode.fromSignificantToken(significantToken),
@@ -38,7 +40,7 @@ export default class EndOfLinePart extends TerminalPart {
 
     frame = this.compose(frame, partFrame);
 
-    return forward(frame, state, back);
+    return thunk(forward, frame, state, back);
   }
 
   asString() {

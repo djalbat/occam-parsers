@@ -6,6 +6,8 @@ import Frame from "../../frame";
 import TerminalPart from "../../part/terminal";
 import TerminalNode from "../../node/terminal";
 
+import { thunk } from "../../utilities/stack";
+
 const { backtick, escapedBacktick } = specialSymbols;
 
 export default class BacktickPart extends TerminalPart {
@@ -19,7 +21,7 @@ export default class BacktickPart extends TerminalPart {
     const stateEmpty = state.isEmpty();
 
     if (stateEmpty) {
-      return back();
+      return thunk(back);
     }
 
     const nextSignificantToken = state.getNextSignificantToken(),
@@ -27,7 +29,7 @@ export default class BacktickPart extends TerminalPart {
           content = significantToken.getContent();
 
     if (content !== backtick) {
-      return back();
+      return thunk(back);
     }
 
     const terminalNode = TerminalNode.fromSignificantToken(significantToken),
@@ -38,7 +40,7 @@ export default class BacktickPart extends TerminalPart {
 
     frame = this.compose(frame, partFrame);
 
-    return forward(frame, state, back);
+    return thunk(forward, frame, state, back);
   }
 
   asString() {

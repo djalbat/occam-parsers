@@ -2,6 +2,7 @@
 
 import NonTerminalPart from "../../part/nonTerminal";
 
+import { thunk } from "../../utilities/stack";
 import { IsolatedPartPartType } from "../../partTypes";
 
 export default class IsolatedPartPart extends NonTerminalPart {
@@ -25,7 +26,7 @@ export default class IsolatedPartPart extends NonTerminalPart {
     return this.part.parse(frame, state, (frame, state, back) => {
       frame = frame.incorporate();
 
-      return forward(frame, state, back);
+      return thunk(forward, frame, state, back);
     }, back);
   }
 

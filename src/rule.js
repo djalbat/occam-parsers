@@ -133,9 +133,7 @@ export default class Rule {
     state = state.push(this.name);
 
     return some(this.definitions, (definition, frame, state, forward, back) => {
-      const parseDefinition = definition.parse.bind(definition);
-
-      return thunk(parseDefinition, rule, frame, state, forward, back);
+      return definition.parse(rule, frame, state, forward, back);
     }, frame, state, (frame, state, back) => {
       state = state.pop();
 

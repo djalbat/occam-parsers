@@ -51,9 +51,7 @@ export default class SequenceOfPartsPart extends NonTerminalPart {
                       linearEvery;
 
     return every(this.parts, (part, frame, state, forward, back) => {
-      const parsePart = part.parse.bind(part);
-
-      return thunk(parsePart, frame, state, forward, back);
+      return part.parse(frame, state, forward, back);
     }, emptyFrame, state, (frame, state, back) => {
       frame = this.compose(savedFrame, frame);
 

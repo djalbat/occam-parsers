@@ -5,6 +5,8 @@ import { specialSymbols } from "occam-lexers";
 import Cut from "../../cut";
 import TerminalPart from "../../part/terminal";
 
+import { thunk } from "../../utilities/stack";
+
 const { backtick } = specialSymbols;
 
 export default class CutPart extends TerminalPart {
@@ -30,10 +32,10 @@ export default class CutPart extends TerminalPart {
     if (branching) {
       const cut = Cut.fromFrameStateAndForward(frame, state, forward);
 
-      return back(cut);
+      return thunk(back, cut);
     }
 
-    return forward(frame, state, back);
+    return thunk(forward, frame, state, back);
   }
 
   asString() {

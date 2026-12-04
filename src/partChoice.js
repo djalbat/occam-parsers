@@ -25,10 +25,9 @@ export default class PartChoice {
   isConsuming(ruleMap, visitedRules = []) { return this.part.isConsuming(ruleMap, visitedRules); }
 
   parse(frame, state, forward, back) {
-    const savedFrame = frame, ///
-          parsePart = this.part.parse.bind(this.part);
+    const savedFrame = frame; ///
 
-    return thunk(parsePart, emptyFrame, state, (frame, state, back) => {
+    return this.part.parse(emptyFrame, state, (frame, state, back) => {
       frame = this.compose(savedFrame, frame);
 
       return thunk(forward, frame, state, back);

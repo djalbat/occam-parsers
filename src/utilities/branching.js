@@ -14,8 +14,7 @@ export function some(array, callback, ...initialArguments) {
 
     const element = array[index];
 
-    return thunk(
-      callback,
+    return callback(
       element,
       ...initialArguments,
       forward,
@@ -48,8 +47,7 @@ export function every(array, callback, ...initialArguments) {
 
     const element = array[index];
 
-    return thunk(
-      callback,
+    return callback(
       element,
       ...nextArguments,
       (...forwardArguments) => {
@@ -79,14 +77,13 @@ export function repeatedly(element, limit, strict, callback, ...initialArguments
 
     const initial = (count === 0);
 
-    return thunk(
-      callback,
+    return callback(
       element,
       ...nextArguments,
-      (...forwardArgumemts) => {
-        const back = forwardArgumemts.pop();
+      (...forwardArguments) => {
+        const back = forwardArguments.pop();
 
-        return thunk(next, count + 1, ...forwardArgumemts, back);
+        return thunk(next, count + 1, ...forwardArguments, back);
       },
       (cut) => {
         if (cut) {

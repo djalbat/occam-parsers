@@ -6,6 +6,8 @@ import Frame from "../../frame";
 import EpsilonNode from "../../node/terminal/epsilon";
 import TerminalPart from "../../part/terminal";
 
+import { thunk } from "../../utilities/stack";
+
 const { epsilon } = specialSymbols;
 
 export default class EpsilonPart extends TerminalPart {
@@ -28,7 +30,7 @@ export default class EpsilonPart extends TerminalPart {
 
     frame = this.compose(frame, partFrame);
 
-    return forward(frame, state, back);
+    return thunk(forward, frame, state, back);
   }
 
   asString() {

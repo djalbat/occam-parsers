@@ -47,9 +47,7 @@ export default class RuleNamePart extends NonTerminalPart {
       return thunk(back);
     }
 
-    const parseRule = rule.parse.bind(rule);
-
-    return thunk(parseRule, frame, state, forward, back);
+    return rule.parse(frame, state, forward, back);
   }
 
   asString() {
