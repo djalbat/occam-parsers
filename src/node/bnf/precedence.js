@@ -28,7 +28,7 @@ export default class PrecedenceBNFNode extends NonTerminalNode {
         throw new Error(`There is no precedence given the '${name}' name.`);
       }
 
-      precedence = Precedence.fromNumber(number);
+      precedence = Precedence.fromNameAndNumber(name, number);
     }
 
     return precedence;

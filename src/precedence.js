@@ -1,13 +1,18 @@
 "use strict";
 
-import { EMPTY_STRING, MINUS_CHARACTER, SPACE_CHARACTER } from "./constants";
+import { EMPTY_STRING } from "./constants";
 
 export default class Precedence {
-  constructor(strength, associativity, intervening, isolated) {
+  constructor(name, strength, associativity, intervening, isolated) {
+    this.name = name;
     this.strength = strength;
     this.associativity = associativity;
     this.intervening = intervening;
     this.isolated = isolated;
+  }
+
+  getName() {
+    return this.name;
   }
 
   getStrength() {
@@ -75,73 +80,48 @@ export default class Precedence {
   }
 
   isolate() {
-    const strength = this.strength,
+    const name = this.name,
+          strength = this.strength,
           associativity = this.associativity,
           intervening = this.intervening,
           isolated = true,
-          precedence = new Precedence(strength, associativity, intervening, isolated);
+          precedence = new Precedence(name, strength, associativity, intervening, isolated);
 
     return precedence;
   }
 
   asString() {
-    let string;
-
-    if (this.intervening) {
-      string = SPACE_CHARACTER;
-    } else if ((this.strength === null) || (this.associativity === null)) {
-      string = EMPTY_STRING;
-    } else {
-      const sign = (this.associativity < 0) ?
-                      MINUS_CHARACTER :
-                        EMPTY_STRING;
-
-      string = `${sign}${this.strength}`;
-    }
-
-    string = (this.isolated) ?
-               `((${string}))` : ///
-                 `(${string})`; ///
-
-    string = ` ${string}`; ///
+    const string = ` - ${this.name}`;
 
     return string;
   }
 
-  static fromNothing() {
-    const strength = null,
-          associativity = null,
-          intervening = false,
-          isolated = false,
-          precedence = new Precedence(strength, associativity, intervening, isolated);
-
-    return precedence;
-  }
-
-  static fromNumber(number) {
-    const strength = Math.abs(number),
-          associativity = Math.sign(number),
-          intervening = false,
-          isolated = false,
-          precedence = new Precedence(strength, associativity, intervening, isolated);
-
-    return precedence;
-  }
-
   static fromIsolated(isolated) {
-    const strength = null,
+    const name = null,
+          strength = null,
           associativity = null,
           intervening = null,
-          precedence = new Precedence(strength, associativity, intervening, isolated);
+          precedence = new Precedence(name, strength, associativity, intervening, isolated);
 
     return precedence;
   }
 
   static fromIntervening(intervening) {
-    const strength = null,
+    const name = EMPTY_STRING,
+          strength = null,
           associativity = null,
           isolated = false,
-          precedence = new Precedence(strength, associativity, intervening, isolated);
+          precedence = new Precedence(name, strength, associativity, intervening, isolated);
+
+    return precedence;
+  }
+
+  static fromNameAndNumber(name, number) {
+    const strength = Math.abs(number),
+          associativity = Math.sign(number),
+          intervening = false,
+          isolated = false,
+          precedence = new Precedence(name, strength, associativity, intervening, isolated);
 
     return precedence;
   }

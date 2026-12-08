@@ -1,12 +1,8 @@
 "use strict";
 
-import { characters } from "necessary";
-
 import ParseTree from "../parseTree";
 
-import { EMPTY_STRING } from "../constants";
-
-const { DASH_CHARACTER } = characters;
+import { EMPTY_STRING, DASH_CHARACTER } from "../constants";
 
 export default class HorizontalBranchParseTree extends ParseTree {
   static fromWidth(width) {

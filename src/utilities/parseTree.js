@@ -1,11 +1,10 @@
 "use strict";
 
-import { EMPTY_STRING } from "../constants";
+import { EMPTY_STRING, MINUS_CHARACTER, SPACE_CHARACTER } from "../constants";
 
 export function stringFromStringNonTermionalNodeAndTokens(string, nonTerminalNode, tokens) {
-  const node = nonTerminalNode, ///
-        lineIndexes = lineIndexesFromNonTerminalNodeAndTokens(nonTerminalNode, tokens),
-        precedenceString = precedenceStringFromNode(node);
+  const lineIndexes = lineIndexesFromNonTerminalNodeAndTokens(nonTerminalNode, tokens),
+        precedenceString = precedenceStringFromNonTerminalNode(nonTerminalNode);
 
   string = `${string}${lineIndexes}${precedenceString}`;
 
@@ -91,11 +90,37 @@ function lineIndexFromTokenIndexAndTokens(tokenIndex, tokens) {
   return lineIndex;
 }
 
-function precedenceStringFromNode(node) {
-  const precedence = node.getPrecedence(),
-        precedenceString = (precedence !== null) ?
-                             precedence.asString() :
-                               EMPTY_STRING;
+function precedenceStringFromNonTerminalNode(nonTerminalNode) {
+  let precedenceString;
+
+  const precedence = nonTerminalNode.getPrecedence();
+
+  if (precedence === null) {
+    precedenceString = EMPTY_STRING;
+  } else {
+    const isolated = precedence.isIsolated(),
+          strength = precedence.getStrength(),
+          intervening = precedence.isIntervening(),
+          associativity = precedence.getAssociativity();
+
+    if (intervening) {
+      precedenceString = SPACE_CHARACTER;
+    } else if ((strength === null) || (associativity === null)) {
+      precedenceString = EMPTY_STRING;
+    } else {
+      const sign = (associativity < 0) ?
+                     MINUS_CHARACTER :
+                       EMPTY_STRING;
+
+      precedenceString = `${sign}${strength}`;
+    }
+
+    precedenceString = (isolated) ?
+                        `((${precedenceString}))` : ///
+                          `(${precedenceString})`; ///
+
+    precedenceString = ` ${precedenceString}`; ///
+  }
 
   return precedenceString;
 }
