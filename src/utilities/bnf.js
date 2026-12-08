@@ -6,26 +6,26 @@ import { QUANTIFIER_RULE_NAME } from "../ruleNames";
 
 const { first } = arrayUtilities;
 
-export function isNodeQuantifierNode(node) {
-  let nodeQuantifierNode = false;
+export function isBNFNodeQuantifierBNFNode(bnfNode) {
+  let bnfNodeQuantifierNode = false;
 
-  const nodeNonTerminalNode = node.isNonTerminalNode();
+  const bnfNodeNonTerminalNode = bnfNode.isNonTerminalNode();
 
-  if (nodeNonTerminalNode) {
-    const nonTerminalNode = node, ///
+  if (bnfNodeNonTerminalNode) {
+    const nonTerminalNode = bnfNode, ///
           ruleName = nonTerminalNode.getRuleName(),
           ruleNameQuantifierRuleName = (ruleName === QUANTIFIER_RULE_NAME);
 
-    nodeQuantifierNode = ruleNameQuantifierRuleName;  ///
+    bnfNodeQuantifierNode = ruleNameQuantifierRuleName;  ///
   }
 
-  return nodeQuantifierNode;
+  return bnfNodeQuantifierNode;
 }
 
-export function ruleNameFromQuantifierNode(quantifierNode) {
+export function ruleNameFromQuantifierBNFNode(quantifierBNFNode) {
   let nonTerminalNode;
 
-  nonTerminalNode = quantifierNode; ///
+  nonTerminalNode = quantifierBNFNode; ///
 
   const childNodes = nonTerminalNode.getChildNodes(),
         firstChildNode = first(childNodes);

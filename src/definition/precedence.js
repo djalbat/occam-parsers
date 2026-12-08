@@ -7,22 +7,19 @@ import OptionalPartPart from "../part/nonTerminal/optionalPart";
 import StringLiteralPart from "../part/terminal/stringLiteral";
 import SignificantTokenTypePart from "../part/terminal/significantTokenType";
 
-const { integerType } = types,
-      { openBracket, closeBracket } = specialSymbols;
+const { hyphen } = specialSymbols,
+      { nameType } = types;
 
 export default class PrecedenceDefinition extends Definition {
   static fromNothing() {
-    const significantTokenType = integerType,  ///
-          openBracketStringLiteralContent = openBracket, ///
-          closeBracketStringLiteralContent = closeBracket, ///
-          openBracketStringLiteralPart = StringLiteralPart.fromContent(openBracketStringLiteralContent),
-          closeBracketStringLiteralPart = StringLiteralPart.fromContent(closeBracketStringLiteralContent),
-          numberSignificantTokenTypePart = SignificantTokenTypePart.fromSignificantTokenType(significantTokenType),
-          optionalNumberSignificantTokenTypePartPart = OptionalPartPart.fromPart(numberSignificantTokenTypePart),
+    const content = hyphen, ///
+          significantTokenType = nameType,  ///
+          hyphenStringLiteralPart = StringLiteralPart.fromContent(content),
+          nameSignificantTokenTypePart = SignificantTokenTypePart.fromSignificantTokenType(significantTokenType),
+          optionalNameSignificantTokenTypePartPart = OptionalPartPart.fromPart(nameSignificantTokenTypePart),
           parts = [
-            openBracketStringLiteralPart,
-            optionalNumberSignificantTokenTypePartPart,
-            closeBracketStringLiteralPart
+            hyphenStringLiteralPart,
+            optionalNameSignificantTokenTypePartPart
           ],
           precedence = null,
           precedenceDefinition = new PrecedenceDefinition(parts, precedence);

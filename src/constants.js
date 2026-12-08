@@ -9,5 +9,5 @@ export const MINUS_CHARACTER = "-";
 export const ESCAPED_BACKSLASH ="\\";
 export const ESCAPED_DOUBLE_QUOTE = "\"";
 
-export const NON_INTERVENING_MULTIPLICITY = 3;
+export const NON_INTERVENING_MULTIPLICITY = 2;
 

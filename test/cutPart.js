@@ -2,7 +2,7 @@
 
 const { testUtilities } = require("../lib"); ///
 
-const { nodeFromEntriesBnfAndContent } = testUtilities;
+const { nodeFromEntriesBNFAndContent } = testUtilities;
 
 describe("Cut part", () => {
   const entries = [
@@ -26,7 +26,7 @@ describe("Cut part", () => {
       const content = "=3";
 
       it("succeeds in parsing" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isNotNull(node);
       });
@@ -50,7 +50,7 @@ describe("Cut part", () => {
       const content = "x + z.";
 
       it("fails to parse" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isNull(node);
       });
@@ -86,7 +86,7 @@ describe("Cut part", () => {
       const content = "233x^4 + 2341^4 + 123x^4 + 3254x^3 + 34x^2 + 333x + 3.";
 
       it("parses" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isNotNull(node);
       });
@@ -96,7 +96,7 @@ describe("Cut part", () => {
       const content = "123x^4 + 3254x^3 + 34x^2 + 333x + 3|";
 
       it("parses" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isNull(node);
       });
@@ -128,7 +128,7 @@ describe("Cut part", () => {
       const content = "t;r = t.";
 
       it("parses" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isNotNull(node);
       });
@@ -158,7 +158,7 @@ describe("Cut part", () => {
       const content = "∀n n = n.";
 
       it("succeeds in parsing" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isNotNull(node);
       });

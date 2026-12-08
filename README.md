@@ -92,7 +92,7 @@ regularExpression        ::=  [regular-expression] ;
 
 stringLiteral            ::=  [string-literal] ;
 
-precedence               ::=  "(" [integer]? ")" ;
+precedence               ::=  "-" [name]? ;
 
 endOfLine                ::=  "<END_OF_LINE>" ;
 

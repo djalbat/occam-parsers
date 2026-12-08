@@ -7,7 +7,7 @@ import { PART_RULE_NAME, PRECEDENCE_RULE_NAME } from "../../ruleNames";
 import { nodeFromChildNodesAndRuleName, nodesFromChildNodesAndRuleName } from "../../utilities/node";
 
 export default class DefinitionBNFNode extends NonTerminalNode {
-  generateDefinition() {
+  generateDefinition(precedenceMap) {
     let ruleName;
 
     const childNodes = this.getChildNodes();
@@ -20,13 +20,13 @@ export default class DefinitionBNFNode extends NonTerminalNode {
 
     const precedenceBNFNode = nodeFromChildNodesAndRuleName(childNodes, ruleName),
           parts = partBNFNodes.map((partBNFNode) => {
-            const part = partBNFNode.generatePart();
+            const part = partBNFNode.generatePart(precedenceMap);
   
             return part;
           }),
           precedence = (precedenceBNFNode === null) ?
                           null :
-                            precedenceBNFNode.generatePrecedence(),
+                            precedenceBNFNode.generatePrecedence(precedenceMap),
           definition = Definition.fromPartsAndPrecedence(parts, precedence);
 
     return definition;

@@ -4,7 +4,7 @@ const { testUtilities } = require("../../lib"); ///
 
 const { nodeQuery } = require("../helpers/query/utilities/query");
 
-const { compareParseTreeStrings, nodeFromBNFAndTokens, tokensFromEntriesAndContent } = testUtilities;
+const { compareParseTreeStrings, nodeFromBNFTokensAndPrecedenceMap, tokensFromEntriesAndContent } = testUtilities;
 
 describe("Precedencemixins", () => {
   const entries = [
@@ -16,19 +16,19 @@ describe("Precedencemixins", () => {
   describe("a directly recursive grammar", () => {
     const bnf = `
           
-     S  ::= ( T1 ... ". ) ;
+     S  ::= ( T1 ... "." ) ;
       
-     T1 ::= T2 "+" T2 (-10)
+     T1 ::= T2 "+" T2 - PLUS
       
-          | T2 "^" T2  (20)
+          | T2 "^" T2 - POWER
       
           | /[a-z0-9]/
           
           ;
             
-     T2 ::= T3 "+" T3 (-10)
+     T2 ::= T3 "+" T3 - PLUS
       
-          | T3 "^" T3  (20)
+          | T3 "^" T3 - POWER
       
           | /[a-z0-9]/
           
@@ -39,7 +39,11 @@ describe("Precedencemixins", () => {
           ;
             
           `,
-          content = "x ^ y + z.";
+          content = "x ^ y + z.",
+          precedenceMap = {
+            PLUS: -10,
+            POWER: 20
+          };
 
     let node,
         tokens;
@@ -47,7 +51,7 @@ describe("Precedencemixins", () => {
     before(() => {
       tokens = tokensFromEntriesAndContent(entries, content);
 
-      node = nodeFromBNFAndTokens(bnf, tokens);
+      node = nodeFromBNFTokensAndPrecedenceMap(bnf, tokens, precedenceMap);
     });
 
     it("creates the requisite parse tree", () => {
@@ -55,36 +59,44 @@ describe("Precedencemixins", () => {
             parseTreeString = parseTree.asString();
 
       assert.isTrue(compareParseTreeStrings(parseTreeString, `
-                                                                                
-                                                                   |                                       
-                                                             T1 [0] (-10)                                  
-                                                                   |                                       
-                                     -------------------------------------------------------------         
-                                     |                                       |                   |         
-                                T2 [0] (20)                         "+"[unassigned] [0]       T2 [0]       
-                                     |                                                           |         
-                 -----------------------------------------                              "z"[unassigned] [0]
-                 |                   |                   |                                                 
-              T3 [0]        "^"[unassigned] [0]       T3 [0]                                               
-                 |                                       |                                                 
-        "x"[unassigned] [0]                     "y"[unassigned] [0]                                        
+                                                                                        
+                                                                                            |                                  
+                                                                                          S [0]                                
+                                                                                            |                                  
+                                                                   ---------------------------------------------------         
+                                                                   |                                                 |         
+                                                             T1 [0] (-10)                                   "."[unassigned] [0]
+                                                                   |                                                           
+                                     -------------------------------------------------------------                             
+                                     |                                       |                   |                             
+                                T2 [0] (20)                         "+"[unassigned] [0]       T2 [0]                           
+                                     |                                                           |                             
+                 -----------------------------------------                              "z"[unassigned] [0]                    
+                 |                   |                   |                                                                     
+              T3 [0]        "^"[unassigned] [0]       T3 [0]                                                                   
+                 |                                       |                                                                     
+        "x"[unassigned] [0]                     "y"[unassigned] [0]                                                            
   
      `));
     });
 
-    let T1,
+    let S,
+        T1,
         T2,
         T3;
 
     before(() => {
-      const T2Query = nodeQuery("/T1/T2[0]"),
-            T3Query = nodeQuery("/T1/T2[0]/T3[0]");
+      const T1Query = nodeQuery("/S/T1"),
+            T2Query = nodeQuery("/S/T1/T2[0]"),
+            T3Query = nodeQuery("/S/T1/T2[0]/T3[0]");
 
-      T1 = node;  ///
+      S = node;  ///
 
-      T2 = T2Query(T1);
+      T1 = T1Query(S);
 
-      T3 = T3Query(T1);
+      T2 = T2Query(S);
+
+      T3 = T3Query(S);
     });
 
     describe("isLeftLeaning", () => {
@@ -105,23 +117,23 @@ describe("Precedencemixins", () => {
               
             R   ::= A ;
               
-            A   ::= T ( ) ;
+            A   ::= T - ;
               
-            T   ::= A1 "∧" A1 (-9)
+            T   ::= A1 "∧" A1 - HAT
       
                   | V
       
                   ;
       
-            A1 ::= T1 ( ) ;
+            A1 ::= T1 - ;
       
-            T1  ::= A2 "∧" A2 (-9)
+            T1  ::= A2 "∧" A2 - HAT
       
                   | V
       
                   ;
       
-            A2 ::= T2 ( ) ;
+            A2 ::= T2 - ;
       
             T2  ::= V
       
@@ -130,7 +142,10 @@ describe("Precedencemixins", () => {
             V ::= /[A-Z]/ ;
             
           `,
-          content = "P ∧ Q ∧ R.";
+          content = "P ∧ Q ∧ R.",
+          precedenceMap = {
+            HAT: -9
+          };
 
     let node,
         tokens;
@@ -138,7 +153,7 @@ describe("Precedencemixins", () => {
     before(() => {
       tokens = tokensFromEntriesAndContent(entries, content);
 
-      node = nodeFromBNFAndTokens(bnf, tokens);
+      node = nodeFromBNFTokensAndPrecedenceMap(bnf, tokens, precedenceMap);
     });
 
     it("creates the requisite parse tree", () => {

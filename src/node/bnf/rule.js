@@ -10,10 +10,10 @@ import { nodeFromChildNodesAndRuleName } from "../../utilities/node";
 const { first, secondLast } = arrayUtilities;
 
 export default class RuleBNFNode extends NonTerminalNode {
-  generateRule(Rule) {
+  generateRule(Rule, precedenceMap) {
     const name = this.getName(),
           opacity = this.getOpacity(),
-          definitions = this.generateDefinitions(),
+          definitions = this.generateDefinitions(precedenceMap),
           rule = Rule.fromNameOpacityAndDefinitions(name, opacity, definitions);
 
     return rule;
@@ -42,11 +42,11 @@ export default class RuleBNFNode extends NonTerminalNode {
     return name;
   }
   
-  generateDefinitions() {
+  generateDefinitions(precedenceMap) {
     const childNodes = this.getChildNodes(),
           secondLastChildNode = secondLast(childNodes),
           definitionsBNFNode = secondLastChildNode, ///
-          definitions = definitionsBNFNode.generateDefinitions();
+          definitions = definitionsBNFNode.generateDefinitions(precedenceMap);
     
     return definitions;
   }

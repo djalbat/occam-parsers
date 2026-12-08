@@ -128,15 +128,6 @@ export default class Precedence {
     return precedence;
   }
 
-  static fromStrength(strength) {
-    const associativity = null,
-          intervening = false,
-          isolated = false,
-          precedence = new Precedence(strength, associativity, intervening, isolated);
-
-    return precedence;
-  }
-
   static fromIsolated(isolated) {
     const strength = null,
           associativity = null,

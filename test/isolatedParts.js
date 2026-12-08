@@ -2,7 +2,7 @@
 
 const { testUtilities } = require("../lib"); ///
 
-const { compareParseTreeStrings, parseTreeStringFromEntriesBnfAndContent } = testUtilities;
+const { compareParseTreeStrings, parseTreeStringFromEntriesBNFAndContent, parseTreeStringFromEntriesBNFPrecedenceMapAndContent } = testUtilities;
 
 describe("Isolated parts", () => {
   const entries = [
@@ -22,7 +22,7 @@ describe("Isolated parts", () => {
       const content = "(a)";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -51,7 +51,7 @@ describe("Isolated parts", () => {
         const content = "(a)";
 
         it("results in the requisite parse tree" , () => {
-          const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+          const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
           assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                 
@@ -73,7 +73,7 @@ describe("Isolated parts", () => {
     
         S ::= "(" (T) ")" ;
       
-        T ::= . () ;
+        T ::= . - ;
       
       `;
 
@@ -81,7 +81,7 @@ describe("Isolated parts", () => {
         const content = "(a)";
 
         it("results in the requisite parse tree" , () => {
-          const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+          const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
           assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                             
@@ -101,17 +101,20 @@ describe("Isolated parts", () => {
     describe("with a non-inteverning precedence", () => {
       const bnf = `
     
-        S ::= "(" (T) ")" ;
-      
-        T ::= . (1) ;
-      
-      `;
+              S ::= "(" (T) ")" ;
+            
+              T ::= .  - T ;
+            
+            `,
+            precedenceMap = {
+              T: 1
+            };
 
       describe("content with three token", () => {
         const content = "(a)";
 
         it("results in the requisite parse tree" , () => {
-          const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+          const parseTreeString = parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
           assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                         

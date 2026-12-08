@@ -2,7 +2,7 @@
 
 const { testUtilities } = require("../lib"); ///
 
-const { compareParseTreeStrings, parseTreeStringFromEntriesBnfAndContent } = testUtilities;
+const { compareParseTreeStrings, parseTreeStringFromEntriesBNFAndContent } = testUtilities;
 
 describe("Repeated parts", () => {
   const entries = [
@@ -22,7 +22,7 @@ describe("Repeated parts", () => {
       const content = "a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
           
@@ -46,7 +46,7 @@ describe("Repeated parts", () => {
       const content = "a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -62,7 +62,7 @@ describe("Repeated parts", () => {
       const content = "a b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -88,7 +88,7 @@ describe("Repeated parts", () => {
       const content = "a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -104,7 +104,7 @@ describe("Repeated parts", () => {
       const content = "a b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -122,7 +122,7 @@ describe("Repeated parts", () => {
       const content = "a b c";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -148,7 +148,7 @@ describe("Repeated parts", () => {
       const content = "a b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -166,7 +166,7 @@ describe("Repeated parts", () => {
       const content = "a b c";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -194,7 +194,7 @@ describe("Repeated parts", () => {
       const content = "a b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -224,7 +224,7 @@ describe("Repeated parts", () => {
       const content = "a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -242,7 +242,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -272,7 +272,7 @@ describe("Repeated parts", () => {
       const content = "a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -290,7 +290,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -310,7 +310,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -340,7 +340,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -360,7 +360,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -390,7 +390,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -420,7 +420,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -440,7 +440,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -472,7 +472,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -492,7 +492,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -526,7 +526,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -550,7 +550,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -588,7 +588,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -612,7 +612,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -650,7 +650,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -688,7 +688,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -710,7 +710,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                       
@@ -734,7 +734,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -772,7 +772,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -794,7 +794,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -818,7 +818,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -854,7 +854,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -878,7 +878,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -914,7 +914,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -936,7 +936,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                       
@@ -960,7 +960,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -998,7 +998,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -1020,7 +1020,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1044,7 +1044,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1080,7 +1080,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1104,7 +1104,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1140,7 +1140,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                 
@@ -1164,7 +1164,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -1202,7 +1202,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1226,7 +1226,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1264,7 +1264,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1302,7 +1302,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1338,7 +1338,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1360,7 +1360,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1396,7 +1396,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1418,7 +1418,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1442,7 +1442,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1478,7 +1478,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1502,7 +1502,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1538,7 +1538,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1562,7 +1562,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1600,7 +1600,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1622,7 +1622,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1646,7 +1646,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1684,7 +1684,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1706,7 +1706,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1730,7 +1730,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1768,7 +1768,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1792,7 +1792,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1818,7 +1818,7 @@ describe("Repeated parts", () => {
       const content = "a a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -1856,7 +1856,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1880,7 +1880,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1918,7 +1918,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -1940,7 +1940,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -1964,7 +1964,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2000,7 +2000,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2022,7 +2022,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2046,7 +2046,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2082,7 +2082,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2106,7 +2106,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2132,7 +2132,7 @@ describe("Repeated parts", () => {
       const content = "a a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                             
@@ -2170,7 +2170,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2196,7 +2196,7 @@ describe("Repeated parts", () => {
       const content = "a a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2234,7 +2234,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2258,7 +2258,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2294,7 +2294,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2318,7 +2318,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2354,7 +2354,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2380,7 +2380,7 @@ describe("Repeated parts", () => {
       const content = "a a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                             
@@ -2418,7 +2418,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2440,7 +2440,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -2476,7 +2476,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2498,7 +2498,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -2522,7 +2522,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2560,7 +2560,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2582,7 +2582,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2606,7 +2606,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                             
@@ -2642,7 +2642,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -2664,7 +2664,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                             
@@ -2688,7 +2688,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                                       
@@ -2724,7 +2724,7 @@ describe("Repeated parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                             
@@ -2746,7 +2746,7 @@ describe("Repeated parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                                       
@@ -2770,7 +2770,7 @@ describe("Repeated parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                                                 

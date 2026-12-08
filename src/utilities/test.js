@@ -69,7 +69,7 @@ export function tokensFromEntriesAndContent(Lexer, entries, content) {
   return tokens;
 }
 
-export function nodeFromEntriesBnfAndContent(entries, bnf, content) {
+export function nodeFromEntriesBNFAndContent(entries, bnf, content) {
   const tokens = tokensFromEntriesAndContent(entries, content),
         node = nodeFromBNFAndTokens(bnf, tokens);
 
@@ -86,9 +86,45 @@ export function parseTreeStringFromNodeAndTokens(node, tokens) {
   return parseTreeString;
 }
 
-export function parseTreeStringFromEntriesBnfAndContent(entries, bnf, content) {
+export function nodeFromBNFTokensAndPrecedenceMap(Parser, bnf, tokens, precedenceMap) {
+  if (precedenceMap === undefined) {
+    precedenceMap = tokens; ///
+
+    tokens = bnf; ///
+
+    bnf = Parser; //
+
+    Parser = BasicParser; ///
+  }
+
+  const rules = rulesFromBNF(bnf, precedenceMap),
+        ruleMap = ruleMapFromRules(rules),
+        firstRule = first(rules),
+        startRule = firstRule,
+        parser = new Parser(startRule, ruleMap),
+        node = parser.parse(tokens);
+
+  return node;
+}
+
+export function parseTreeStringFromEntriesBNFAndContent(entries, bnf, content) {
   const tokens = tokensFromEntriesAndContent(entries, content),
         node = nodeFromBNFAndTokens(bnf, tokens),
+        parseTreeString = parseTreeStringFromNodeAndTokens(node, tokens);
+
+  return parseTreeString;
+}
+
+export function nodeFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content) {
+  const tokens = tokensFromEntriesAndContent(entries, content),
+        node = nodeFromBNFTokensAndPrecedenceMap(bnf, tokens, precedenceMap);
+
+  return node;
+}
+
+export function parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content) {
+  const tokens = tokensFromEntriesAndContent(entries, content),
+        node = nodeFromBNFTokensAndPrecedenceMap(bnf, tokens, precedenceMap),
         parseTreeString = parseTreeStringFromNodeAndTokens(node, tokens);
 
   return parseTreeString;
@@ -99,9 +135,12 @@ export default {
   nodeFromRulesAndTokens,
   compareParseTreeStrings,
   tokensFromEntriesAndContent,
-  nodeFromEntriesBnfAndContent,
+  nodeFromEntriesBNFAndContent,
   parseTreeStringFromNodeAndTokens,
-  parseTreeStringFromEntriesBnfAndContent
+  nodeFromBNFTokensAndPrecedenceMap,
+  parseTreeStringFromEntriesBNFAndContent,
+  nodeFromEntriesBNFPrecedenceMapAndContent,
+  parseTreeStringFromEntriesBNFPrecedenceMapAndContent
 };
 
 function stripWhitespace(string) {

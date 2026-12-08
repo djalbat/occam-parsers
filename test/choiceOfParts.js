@@ -2,7 +2,7 @@
 
 const { testUtilities } = require("../lib"); ///
 
-const { compareParseTreeStrings, parseTreeStringFromEntriesBnfAndContent } = testUtilities;
+const { compareParseTreeStrings, parseTreeStringFromEntriesBNFAndContent } = testUtilities;
 
 describe("Choice of parts", () => {
   const entries = [
@@ -22,7 +22,7 @@ describe("Choice of parts", () => {
       const content = "a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -38,7 +38,7 @@ describe("Choice of parts", () => {
       const content = "b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -64,7 +64,7 @@ describe("Choice of parts", () => {
       const content = "a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -82,7 +82,7 @@ describe("Choice of parts", () => {
       const content = "b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -106,7 +106,7 @@ describe("Choice of parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                     
@@ -124,7 +124,7 @@ describe("Choice of parts", () => {
       const content = "a b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -150,7 +150,7 @@ describe("Choice of parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -168,7 +168,7 @@ describe("Choice of parts", () => {
       const content = "b b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -194,7 +194,7 @@ describe("Choice of parts", () => {
       const content = "a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -210,7 +210,7 @@ describe("Choice of parts", () => {
       const content = "b";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -226,7 +226,7 @@ describe("Choice of parts", () => {
       const content = "c";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -252,7 +252,7 @@ describe("Choice of parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                               
@@ -282,7 +282,7 @@ describe("Choice of parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -302,7 +302,7 @@ describe("Choice of parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -334,7 +334,7 @@ describe("Choice of parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -354,7 +354,7 @@ describe("Choice of parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -376,7 +376,7 @@ describe("Choice of parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                             
@@ -408,7 +408,7 @@ describe("Choice of parts", () => {
       const content = "a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                         
@@ -428,7 +428,7 @@ describe("Choice of parts", () => {
       const content = "a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                   
@@ -450,7 +450,7 @@ describe("Choice of parts", () => {
       const content = "a a a a";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFAndContent(entries, bnf, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                                             

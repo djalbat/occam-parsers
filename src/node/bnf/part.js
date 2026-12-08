@@ -7,16 +7,16 @@ import OptionalPartPart from "../../part/nonTerminal/optionalPart";
 import OneOrMorePartsPart from "../../part/nonTerminal/oneOrMoreParts";
 import ZeroOrMorePartsPart from "../../part/nonTerminal/zeroOrMoreParts";
 
-import { isNodeQuantifierNode, ruleNameFromQuantifierNode } from "../../utilities/bnf";
+import { isBNFNodeQuantifierBNFNode, ruleNameFromQuantifierBNFNode } from "../../utilities/bnf";
 import { OPTIONAL_QUANTIFIER_RULE_NAME, ONE_OR_MORE_QUANTIFIER_RULE_NAME, ZERO_OR_MORE_QUANTIFIER_RULE_NAME } from "../../ruleNames";
 
 const { last } = arrayUtilities;
 
 export default class PartBNFNode extends NonTerminalNode {
-  generatePart() {
+  generatePart(precedenceMap) {
     const childNodes = this.getChildNodes(),
-          nodes = childNodes.slice(),
-          part = partFromNodes(nodes);
+          bufNodes = childNodes.slice(),
+          part = partFromBNFNodes(bufNodes, precedenceMap);
 
     return part;
   }
@@ -24,44 +24,43 @@ export default class PartBNFNode extends NonTerminalNode {
   static fromRuleNameChildNodesPrecedenceAndOpacity(ruleName, childNodes, precedence, opacity) { return NonTerminalNode.fromRuleNameChildNodesPrecedenceAndOpacity(PartBNFNode, ruleName, childNodes, precedence, opacity); }
 }
 
-function partFromNodes(nodes) {
+function partFromBNFNodes(bufNodes, precedenceMap) {
   let part;
 
-  const nodesLength = nodes.length;
+  const bnfNodesLength = bufNodes.length;
 
-  if (nodesLength === 1) {
-    const node = nodes.pop(),
-          ocntiunation = false;
+  if (bnfNodesLength === 1) {
+    const bufNode = bufNodes.pop();
 
-    part = node.generatePart(ocntiunation);
+    part = bufNode.generatePart(precedenceMap);
   } else {
-    const lastNodeQuantifierNode = isLastNodeQuantifierNode(nodes);
+    const lastBNFNodeQuantifierNode = isLastNodeQuantifierNode(bufNodes);
 
-    if (lastNodeQuantifierNode) {
-      const node = nodes.pop(),
-            quantifierNode = node;  ///
+    if (lastBNFNodeQuantifierNode) {
+      const bnfNode = bufNodes.pop(),
+            quantifierBNFNode = bnfNode;  ///
 
-      part = partFromNodes(nodes);
+      part = partFromBNFNodes(bufNodes, precedenceMap);
 
-      const ruleName = ruleNameFromQuantifierNode(quantifierNode),
-            collectionOfPartsPart = collectionOfPartsPartFromPartAndRuleName(part, ruleName);
+      const ruleName = ruleNameFromQuantifierBNFNode(quantifierBNFNode),
+            collectionOfPartsPart = collectionOfPartsPartFromPartAndRuleName(part, ruleName, precedenceMap);
 
       part = collectionOfPartsPart; ///
     } else {
-      nodes.shift();
+      bufNodes.shift();
 
-      part = partFromNodes(nodes);
+      part = partFromBNFNodes(bufNodes, precedenceMap);
     }
   }
 
   return part;
 }
 
-function isLastNodeQuantifierNode(nodes) {
-  const lastNode = last(nodes),
-        lastNodeQuantifierNode = isNodeQuantifierNode(lastNode);
+function isLastNodeQuantifierNode(bufNodes) {
+  const lastBNFNode = last(bufNodes),
+        lastBNFNodeQuantifierNode = isBNFNodeQuantifierBNFNode(lastBNFNode);
 
-  return lastNodeQuantifierNode;
+  return lastBNFNodeQuantifierNode;
 }
 
 function collectionOfPartsPartFromPartAndRuleName(part, ruleName) {

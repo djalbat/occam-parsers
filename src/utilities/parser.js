@@ -9,9 +9,9 @@ import { ruleMapFromRules, startRuleFromRules, startRuleFromRulesAndStartRuleNam
 const bnfLexer = BNFLexer.fromNothing(),
       bnfParser = BNFParser.fromNothing();
 
-export function rulesFromBNF(bnf) {
+export function rulesFromBNF(bnf, precedenceMap = {}) {
   const tokens = bnfLexer.tokensFromBNF(bnf),
-        rules = bnfParser.rulesFromTokens(tokens);
+        rules = bnfParser.rulesFromTokens(tokens, precedenceMap);
 
   return rules;
 }

@@ -11,7 +11,7 @@ import { NON_INTERVENING_MULTIPLICITY } from "../../constants";
 const { second } = arrayUtilities;
 
 export default class PrecedenceBNFNode extends NonTerminalNode {
-  generatePrecedence() {
+  generatePrecedence(precedenceMap) {
     let precedence = interveningPrecedence; ///
 
     const multiplicity = this.getMultiplicity();
@@ -21,7 +21,12 @@ export default class PrecedenceBNFNode extends NonTerminalNode {
             secondChildNode = second(childNodes),
             terminalNode = secondChildNode,  ///
             content = terminalNode.getContent(),
-            number = Number(content);
+            name = content, ///
+            number = precedenceMap[name] || null;
+
+      if (number === null) {
+        throw new Error(`There is no precedence given the '${name}' name.`);
+      }
 
       precedence = Precedence.fromNumber(number);
     }

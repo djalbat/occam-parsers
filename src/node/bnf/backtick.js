@@ -4,7 +4,7 @@ import BacktickPart from "../../part/terminal/backtick";
 import NonTerminalNode from "../../node/nonTerminal";
 
 export default class BacktickBNFNode extends NonTerminalNode {
-  generatePart() {
+  generatePart(precedenceMap) {
     const backtickPart = BacktickPart.fromNothing();
 
     return backtickPart;

@@ -2,7 +2,11 @@
 
 const { testUtilities } = require("../lib"); ///
 
-const { compareParseTreeStrings, nodeFromEntriesBnfAndContent, parseTreeStringFromEntriesBnfAndContent } = testUtilities;
+const { compareParseTreeStrings,
+        nodeFromEntriesBNFAndContent,
+        parseTreeStringFromEntriesBNFAndContent,
+        nodeFromEntriesBNFPrecedenceMapAndContent,
+        parseTreeStringFromEntriesBNFPrecedenceMapAndContent } = testUtilities;
 
 describe("Precedence", () => {
   const entries = [
@@ -13,26 +17,30 @@ describe("Precedence", () => {
 
   describe("an isolated part", () => {
     const bnf = `
-    
-      S ::= ( T ... "." ) ;
           
-      T ::= "(" (T) ")" (3)
-      
-          | A "u" B     (2) 
+            S ::= ( T ... "." ) ;
+            
+            T ::= "(" (T) ")" - BRACKETS
+            
+                | A "u" B     - UNION 
+            
+                ;
+            
+            A ::= . ;
+            
+            B ::= . ;
           
-          ;
-    
-      A ::= . ;
-      
-      B ::= . ;
-      
-    `;
+          `,
+          precedenceMap = {
+            BRACKETS: 3,
+            UNION: 2
+          };
 
     describe("correctly nested expressions", () => {
       const content = "(A u B).";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                             
@@ -60,23 +68,26 @@ describe("Precedence", () => {
   describe("left assiciativity", () => {
     const bnf = `
   
-      S ::= ( E... "." ) ;
-      
-      E ::= T "+" T     (-100) ;
-      
-      T ::= . "+" .     (-100)
-      
-          | .  
+            S ::= ( E... "." ) ;
+            
+            E ::= T "+" T     - PLUS ;
+            
+            T ::= . "+" .     - PLUS 
+            
+            | .  
+            
+            ;
           
-          ;
-        
-    `;
+          `,
+          precedenceMap = {
+            PLUS: -100
+          };
 
     describe("correctly nested terms", () => {
       const content = "x + y + z.";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                             
@@ -102,23 +113,26 @@ describe("Precedence", () => {
   describe("right assiciativity", () => {
     const bnf = `
   
-      S ::= ( E... "." ) ;
-      
-      E ::= T "+" T        (100) ;
-      
-      T ::= . "+" .        (100)
-      
-          | .  
+            S ::= ( E... "." ) ;
+            
+            E ::= T "+" T        - PLUS ;
+            
+            T ::= . "+" .        - PLUS
+            
+            | .  
+            
+            ;
           
-          ;
-        
-    `;
+          `,
+          precedenceMap = {
+            PLUS: 100
+          };
 
     describe("correctly nested terms", () => {
       const content = "x + y + z.";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
                                               
@@ -144,21 +158,25 @@ describe("Precedence", () => {
   describe("definitions with direct precedence", () => {
     const bnf = `
     
-      S ::= ( T ... "." ) ;
-    
-      T ::= . "+" T (1) 
-    
-          | . "*" T (2)
-    
-          | . ;
-    
-    `;
+            S ::= ( T ... "." ) ;
+            
+            T ::= . "+" T - PLUS 
+            
+                | . "*" T - MULTIPLY
+                
+                | . ;
+          
+          `,
+          precedenceMap = {
+            PLUS: 1,
+            MULTIPLY: 2
+          };
 
     describe("correctly nested expressions", () => {
       const content = "1 + 2 * 3.";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
         
@@ -186,7 +204,7 @@ describe("Precedence", () => {
       const content = "1 * 2 + 3.";
 
       it("results in null node" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isNull(node);
       });
@@ -195,24 +213,28 @@ describe("Precedence", () => {
 
   describe("definitions with intervening precedence", () => {
     const bnf = `
-    
-      S ::= ( T ... "." ) ;
-    
-      T ::= . "+" A (1)
-    
-          | . "*" A (2)
-    
-          | . ;
-    
-      A ::= T ( ) ;
-    
-    `;
+          
+            S ::= ( T ... "." ) ;
+            
+            T ::= . "+" A     - PLUS
+            
+                | . "*" A     - MULTIPLY
+                
+                | . ;
+            
+            A ::= T           - ;
+          
+          `,
+          precedenceMap = {
+            PLUS: 1,
+            MULTIPLY: 2
+          };
 
     describe("correctly nested expressions", () => {
       const content = "1 + 2 * 3.";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
         
@@ -244,7 +266,7 @@ describe("Precedence", () => {
       const content = "1 * 2 + 3.";
 
       it("results in null node" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isNull(node);
       });
@@ -253,20 +275,24 @@ describe("Precedence", () => {
 
   describe("part choices with direct precedence", () => {
     const bnf = `
-    
-      S ::= ( T ... "." ) ;
-    
-      T ::= . ( "+" (1) | "*" (2) ) T 
-    
-          | . ;
-    
-    `;
+          
+            S ::= ( T ... "." ) ;
+            
+            T ::= . ( "+" - PLUS | "*" - MULTIPLY ) T 
+            
+                | . ;
+          
+          `,
+          precedenceMap = {
+            PLUS: 1,
+            MULTIPLY: 2
+          };
 
     describe("correctly nested expressions", () => {
       const content = "1 + 2 * 3.";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
         
@@ -294,7 +320,7 @@ describe("Precedence", () => {
       const content = "1 * 2 + 3.";
 
       it("results in null node" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isNull(node);
       });
@@ -303,22 +329,28 @@ describe("Precedence", () => {
 
   describe("part choices with intervening precedence", () => {
     const bnf = `
-    
-      S ::= ( T ... "." ) ;
-    
-      T ::= . ( "+" (1) | "*" (2) ) A 
-    
-          | . ;
-    
-      A ::= T ( ) ;
-    
-    `;
+          
+            S ::= ( T ... "." ) ;
+            
+            T ::= . ( "+" - PLUS | "*" - MULTIPLY ) A 
+            
+                | . 
+                
+                ;
+            
+            A ::= T - ;
+          
+          `,
+          precedenceMap = {
+            PLUS: 1,
+            MULTIPLY: 2
+          };
 
     describe("correctly nested expressions", () => {
       const content = "1 + 2 * 3.";
 
       it("results in the requisite parse tree" , () => {
-        const parseTreeString = parseTreeStringFromEntriesBnfAndContent(entries, bnf, content);
+        const parseTreeString = parseTreeStringFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isTrue(compareParseTreeStrings(parseTreeString, `
         
@@ -350,7 +382,7 @@ describe("Precedence", () => {
       const content = "1 * 2 + 3.";
 
       it("results in null node" , () => {
-        const node = nodeFromEntriesBnfAndContent(entries, bnf, content);
+        const node = nodeFromEntriesBNFPrecedenceMapAndContent(entries, bnf, precedenceMap, content);
 
         assert.isNull(node);
       });

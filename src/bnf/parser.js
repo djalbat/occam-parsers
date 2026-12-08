@@ -52,7 +52,7 @@ export default class BNFParser {
     return this.ruleMap;
   }
 
-	rulesFromTokens(tokens) {
+	rulesFromTokens(tokens, precedenceMap = {}) {
 	  let rules;
 
     const node = this.parse(tokens);
@@ -61,7 +61,7 @@ export default class BNFParser {
       throw new Error(`There is no node.`);
     }
 
-    rules = node.generateRules(Rule);
+    rules = node.generateRules(Rule, precedenceMap);
 
     const rulesLength = rules.length;
 

@@ -7,12 +7,12 @@ import { PART_RULE_NAME } from "../../ruleNames";
 import { nodesFromChildNodesAndRuleName } from "../../utilities/node";
 
 export default class SequenceOfPartsBNFNode extends NonTerminalNode {
-  generatePart() {
+  generatePart(precedenceMap) {
     const ruleName = PART_RULE_NAME,
           childNodes = this.getChildNodes(),
           partBNFNodes = nodesFromChildNodesAndRuleName(childNodes, ruleName),
           parts = partBNFNodes.map((partBNFNode) => {
-            const part = partBNFNode.generatePart();
+            const part = partBNFNode.generatePart(precedenceMap);
 
             return part;
           }),

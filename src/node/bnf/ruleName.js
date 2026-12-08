@@ -8,7 +8,7 @@ import NonTerminalNode from "../../node/nonTerminal";
 const { first } = arrayUtilities;
 
 export default class RuleNameBNFNode extends NonTerminalNode {
-  generatePart() {
+  generatePart(precedenceMap) {
     const childNodes = this.getChildNodes(),
           firstChildNode = first(childNodes),
           terminalNode = firstChildNode,  ///
