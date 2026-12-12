@@ -67,14 +67,12 @@ export default class Precedence {
   }
 
   match(precedence) {
-    const strength = precedence.getStrength(),
-          associativity = precedence.getAssociativity(),
-          intervening = precedence.isIntervening(),
+    const name = precedence.getName(),
           isolated = precedence.isIsolated(),
-          matches = ((this.strength === strength)
-                  && (this.associativity === associativity)
-                  && (this.intervening === intervening)
-                  && (this.isolated === isolated));
+          intervening = precedence.isIntervening(),
+          matches = ((this.name === name)
+                  && (this.isolated === isolated)
+                  && (this.intervening === intervening));
 
     return matches;
   }
