@@ -16,27 +16,25 @@ describe("Precedencemixins", () => {
   describe("a directly recursive grammar", () => {
     const bnf = `
           
-     S  ::= ( T1 ... "." ) ;
-      
-     T1 ::= T2 "+" T2 - PLUS
-      
-          | T2 "^" T2 - POWER
-      
-          | /[a-z0-9]/
-          
-          ;
+           S  ::= ( T1 ... "." ) ;
             
-     T2 ::= T3 "+" T3 - PLUS
-      
-          | T3 "^" T3 - POWER
-      
-          | /[a-z0-9]/
-          
-          ;
+           T1 ::= T2 "+" T2 - PLUS
             
-     T3 ::= /[a-z0-9]/
-          
-          ;
+                | T2 "^" T2 - POWER
+            
+                | /[a-z0-9]/
+                
+                ;
+                  
+           T2 ::= T3 "+" T3 - PLUS
+            
+                | T3 "^" T3 - POWER
+            
+                | /[a-z0-9]/
+                
+                ;
+                  
+           T3 ::= /[a-z0-9]/ ;
             
           `,
           content = "x ^ y + z.",

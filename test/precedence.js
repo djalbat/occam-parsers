@@ -3,8 +3,6 @@
 const { testUtilities } = require("../lib"); ///
 
 const { compareParseTreeStrings,
-        nodeFromEntriesBNFAndContent,
-        parseTreeStringFromEntriesBNFAndContent,
         nodeFromEntriesBNFPrecedenceMapAndContent,
         parseTreeStringFromEntriesBNFPrecedenceMapAndContent } = testUtilities;
 
