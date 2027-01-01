@@ -1,7 +1,7 @@
 {
   "name": "occam-parsers",
   "author": "James Smith",
-  "version": "24.0.113",
+  "version": "24.0.114",
   "license": "MIT, Anti-996",
   "homepage": "https://github.com/djalbat/occam-parsers",
   "description": "Occam's parsers.",
@@ -18,6 +18,7 @@
     "decaf-cli": "^1.1.7",
     "easy": "^25.1.2",
     "easy-layout": "^6.0.393",
+    "easy-with-style": "^3.0.630",
     "esbuild": "0.11.14",
     "juxtapose": "^4.0.147",
     "lively-cli": "^3.0.3",
